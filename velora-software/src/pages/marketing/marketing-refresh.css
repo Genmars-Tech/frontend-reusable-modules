@@ -831,3 +831,99 @@
   margin-right: auto;
   line-height: 1.6;
 }
+
+/* ---------- Velora's own social profiles (VELORA_SOCIALS in seo.ts) ---------- */
+
+.velora-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.velora-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--velora-border);
+  border-radius: 999px;
+  background: var(--velora-card);
+  color: var(--velora-dark);
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.velora-socials a:hover,
+.velora-socials a:focus-visible {
+  border-color: #cfd8cb;
+  transform: translateY(-1px);
+}
+
+.velora-social-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--velora-green-dark);
+  color: #fff;
+}
+
+.velora-social-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.velora-social-text {
+  display: grid;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.velora-social-text small {
+  color: #7a8178;
+  font-size: 11px;
+}
+
+.velora-social-text strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Footer: icons only, on the dark band */
+.velora-footer-socials {
+  justify-content: center;
+  margin: -10px 0 28px;
+}
+
+.velora-footer-socials a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c2c9c1;
+}
+
+.velora-footer-socials a:hover,
+.velora-footer-socials a:focus-visible {
+  color: #fff;
+}
+
+.velora-footer-socials .velora-social-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: transparent;
+  color: inherit;
+}
+
+.velora-footer-socials .velora-social-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

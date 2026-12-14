@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Logo } from "../../components/Brand";
+import { VeloraSocialLinks } from "../../components/SocialLinks";
 import { NAV_PAGES } from "./content";
 import { APP_VERSION } from "../../lib/version";
 
@@ -26,6 +27,7 @@ function SiteFooter() {
                 Velora Bookings: online booking and appointment software for salons, barbershops, spas and beauty
                 professionals in Kenya. Clients book on WhatsApp or the web, no account needed, and pay by M-Pesa.
             </p>
+            <VeloraSocialLinks className="velora-socials velora-footer-socials" />
             <nav aria-label="Footer">
                 {NAV_PAGES.map((page) => (
                     <Link key={page.to} to={page.to}>
