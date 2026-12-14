@@ -14,6 +14,7 @@ import {
 } from "../../lib/support";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { FinalCta } from "./parts";
+import { VeloraSocialLinks } from "../../components/SocialLinks";
 
 /** Short how-tos for the questions owners ask most. Only what the product does today. */
 const GUIDES: { title: string; steps: string[] }[] = [
@@ -224,6 +225,10 @@ function Help() {
                         </span>
                         <ArrowRight size={18} aria-hidden="true" />
                     </Link>
+                    <div className="help-follow">
+                        <small>Follow Velora Bookings for tips and updates</small>
+                        <VeloraSocialLinks />
+                    </div>
                     {SITE.contactEmail && (
                         <a className="help-contact-link" href={`mailto:${SITE.contactEmail}`}>
                             Or email {SITE.contactEmail}

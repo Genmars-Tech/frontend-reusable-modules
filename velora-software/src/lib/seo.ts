@@ -10,6 +10,17 @@
  * without running JavaScript. The pages read the same entries, so the two never drift.
  */
 
+/**
+ * Velora's own social profiles. They show in the site footer and on /help, and Google reads
+ * them (sameAs) to tie the profiles to getvelora.co.ke. To add one, add a line here: the key
+ * picks the icon (instagram, facebook, tiktok, x, linkedin, youtube).
+ */
+export const VELORA_SOCIALS: { key: string; label: string; handle: string; url: string }[] = [
+    { key: "instagram", label: "Instagram", handle: "@velora_bookings", url: "https://www.instagram.com/velora_bookings/" },
+    { key: "facebook", label: "Facebook", handle: "Velora Bookings", url: "https://www.facebook.com/velorabookings/" },
+    { key: "tiktok", label: "TikTok", handle: "@velora.bookings", url: "https://www.tiktok.com/@velora.bookings" },
+];
+
 export const SEO_BRAND = {
     /** The name in every title, link preview and Google's site name. */
     name: "Velora Bookings",
@@ -32,11 +43,10 @@ export const SEO_BRAND = {
     supportPhone: "+254795980484",
     slogan: "Beautifully managed. Effortlessly organised.",
     /**
-     * Velora's own profiles elsewhere (Instagram, TikTok, Facebook, LinkedIn, Google Business
-     * Profile ...). Google joins these to the site, which is what tells our "Velora Bookings"
-     * apart from other products called Velora. Add each full profile URL here once it exists.
+     * Velora's own profiles elsewhere (from VELORA_SOCIALS above). Google joins these to the site,
+     * which is what tells our "Velora Bookings" apart from other products called Velora.
      */
-    sameAs: [] as string[],
+    sameAs: VELORA_SOCIALS.map((s) => s.url),
     /** What the product is about, in the words people search with. Read by Google from the structured data. */
     keywords: [
         "salon booking software Kenya",

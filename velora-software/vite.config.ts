@@ -4,7 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { CATEGORY_ALIASES, CATEGORY_SLUGS } from './src/lib/categoryLinks.ts'
-import { faqJsonLd, HOME_FAQ, PAGE_SEO, SEO_BRAND, seoTitle, siteJsonLd } from './src/lib/seo.ts'
+import { faqJsonLd, HOME_FAQ, PAGE_SEO, SEO_BRAND, seoTitle, siteJsonLd, VELORA_SOCIALS } from './src/lib/seo.ts'
 
 const CATEGORY_PATHS = new Set<string>(CATEGORY_SLUGS.map((slug) => `/${slug}`))
 for (const path of CATEGORY_PATHS) {
@@ -69,7 +69,11 @@ function pageText(url: string, path: string) {
     `<div style="font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; color: #26332c">` +
     `<h1>${heading}</h1><p>${escapeHtml(description)}</p>${faq}` +
     `<p>${SEO_BRAND.name} needs JavaScript to run. Please turn it on in your browser settings and reload the page.</p>` +
-    `<ul>${links}</ul><p>${SEO_BRAND.name} is made in Kenya by ${SEO_BRAND.parentCompany}.</p></div>`
+    `<ul>${links}</ul><p>${SEO_BRAND.name} is made in Kenya by ${SEO_BRAND.parentCompany}.` +
+    (VELORA_SOCIALS.length
+      ? ` Follow us on ${VELORA_SOCIALS.map((s) => `<a href="${s.url}" rel="me">${s.label}</a>`).join(' and ')}.`
+      : '') +
+    `</p></div>`
   )
 }
 

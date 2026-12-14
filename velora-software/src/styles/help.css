@@ -332,3 +332,20 @@
     transition: none;
   }
 }
+
+/* Follow us: Velora's own social profiles (VELORA_SOCIALS in seo.ts) */
+.help-follow {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.help-follow > small {
+  color: #7a8178;
+  font-size: 13px;
+}
+
+.help-follow .velora-socials {
+  justify-content: center;
+}
