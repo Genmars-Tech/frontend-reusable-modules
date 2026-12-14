@@ -25,9 +25,100 @@ export const SEO_BRAND = {
     /** Title of the home page, and of any page that does not set its own. */
     homeTitle: "Velora Bookings · Salon & beauty booking software in Kenya",
     description:
-        "Velora Bookings is online booking software for salons, barbershops, spas and beauty professionals in Kenya. Take bookings from your own link, send reminders and get paid by M-Pesa.",
+        "Velora Bookings is salon and spa booking software for Kenya. Clients book on WhatsApp or your own link with no account needed, get reminders and pay by M-Pesa.",
     parentCompany: "Genmars Tech",
+    parentCompanyUrl: "https://genmars.co.ke",
+    /** Customer support line, also on /help (support.ts). */
+    supportPhone: "+254795980484",
+    slogan: "Beautifully managed. Effortlessly organised.",
+    /**
+     * Velora's own profiles elsewhere (Instagram, TikTok, Facebook, LinkedIn, Google Business
+     * Profile ...). Google joins these to the site, which is what tells our "Velora Bookings"
+     * apart from other products called Velora. Add each full profile URL here once it exists.
+     */
+    sameAs: [] as string[],
+    /** What the product is about, in the words people search with. Read by Google from the structured data. */
+    keywords: [
+        "salon booking software Kenya",
+        "online booking app for salons in Nairobi",
+        "barbershop booking app Kenya",
+        "spa booking software Kenya",
+        "nail salon appointment app",
+        "beauty appointment booking system",
+        "appointment scheduling software Kenya",
+        "M-Pesa booking payments",
+        "WhatsApp appointment reminders",
+        "book appointments on WhatsApp",
+        "booking without an account",
+        "kinyozi booking app",
+    ],
 } as const;
+
+/** What the software does, for Google's SoftwareApplication entry. Only promises the product keeps today. */
+export const FEATURE_LIST = [
+    "Online booking page with your own link",
+    "Appointment calendar for the whole team",
+    "Client records and visit history",
+    "Staff schedules, opening hours and time off",
+    "M-Pesa payments and deposits",
+    "Booking confirmations and WhatsApp appointment reminders",
+    "Clients book on WhatsApp or the web with no account or app to download",
+    "Booking by Telegram",
+    "Revenue and booking reports in KES",
+];
+
+/**
+ * Common questions about Velora Bookings, shown on the home page and given to Google as an
+ * FAQPage. Plain answers, in the words salon and barbershop owners in Kenya search with.
+ */
+export const HOME_FAQ: { q: string; a: string }[] = [
+    {
+        q: "What is Velora Bookings?",
+        a: "Velora Bookings is online booking and appointment software for salons, barbershops, spas, nail techs, makeup artists and other beauty businesses in Kenya. Clients book from your own link, you see every appointment in one calendar, and you get paid by M-Pesa.",
+    },
+    {
+        q: "Is Velora Bookings the same as other apps called Velora?",
+        a: "No. Velora Bookings at getvelora.co.ke is a separate product, made in Kenya by Genmars Tech for Kenyan businesses. It is not connected to other apps or websites that use the name Velora.",
+    },
+    {
+        q: "Can clients book on WhatsApp without creating an account?",
+        a: "Yes. Clients can book straight from WhatsApp, or tap your booking link, choose a service and a time, and confirm with their name, phone number and email. There is no account to create and no app to download.",
+    },
+    {
+        q: "Can my clients pay with M-Pesa?",
+        a: "Yes. Prices are in Kenyan shillings, and you can take deposits or full payment by M-Pesa when a client books. Your own Velora plan is paid by M-Pesa too, with no card needed.",
+    },
+    {
+        q: "Does Velora send appointment reminders on WhatsApp?",
+        a: "Yes. Velora sends booking confirmations and appointment reminders for you, including on WhatsApp, so fewer clients forget their appointment.",
+    },
+    {
+        q: "Which businesses is it for?",
+        a: "Hair and beauty salons, barbershops and kinyozis, spas and wellness centres, beauty and skin clinics, nail bars, lash and brow artists, braiders, makeup artists and tattoo studios, from Nairobi and Mombasa to Kisumu, Nakuru and Eldoret.",
+    },
+    {
+        q: "Do I need a website to take online bookings?",
+        a: "No. Velora gives your business its own booking page at getvelora.co.ke, ready to share in your Instagram or TikTok bio, on WhatsApp and on your Google Business Profile.",
+    },
+    {
+        q: "How much does Velora Bookings cost?",
+        a: "Plans start at KES 400 a month, paid by M-Pesa, with no contract. New owners get their first month of Standard or Premium for KES 350.",
+    },
+];
+
+/** Google's FAQPage entry for the home page, from HOME_FAQ. */
+export function faqJsonLd(siteUrl: string): object {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        mainEntity: HOME_FAQ.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+    };
+}
 
 /** Monthly plan prices in KES, for the structured data. Keep in step with FALLBACK_PLANS in plans.ts. */
 export const PLAN_PRICES_KES = [400, 750, 1000];
@@ -43,29 +134,29 @@ export type PageSeo = {
 export const PAGE_SEO: Record<string, PageSeo> = {
     "/": { title: "", description: SEO_BRAND.description },
     "/features": {
-        title: "Features: online booking, reminders & M-Pesa payments",
+        title: "Features: WhatsApp booking, reminders & M-Pesa",
         description:
-            "Online booking from your own link, client records, team schedules, reminders, M-Pesa payments and reports. Everything a salon, spa or barbershop in Kenya needs.",
+            "Clients book online or on WhatsApp with no account needed. Reminders, M-Pesa payments, client records and team schedules for salons and barbershops in Kenya.",
     },
     "/solutions": {
-        title: "Booking software for salons, barbers, spas & clinics",
+        title: "Salon, barber, spa & clinic booking software in Kenya",
         description:
-            "Velora Bookings fits beauty salons, barbershops, spas, beauty clinics and independent beauty professionals across Kenya, from one chair to a full team.",
+            "Appointment software for beauty salons, barbershops, spas, nail bars and beauty clinics in Nairobi and across Kenya, from one chair to a full team.",
     },
     "/how-it-works": {
-        title: "How it works",
+        title: "How it works: set up online booking in minutes",
         description:
             "Create your Velora Bookings account, add your services, team and opening hours, then share your booking link. Clients book themselves in minutes.",
     },
     "/pricing": {
-        title: "Pricing from KES 400 a month",
+        title: "Pricing from KES 400 a month, paid by M-Pesa",
         description:
             "Velora Bookings plans start at KES 400 a month, paid by M-Pesa. New owners get their first month of Standard or Premium for KES 350. No contracts.",
     },
     "/about": {
-        title: "About us",
+        title: "About Velora Bookings, made in Kenya",
         description:
-            "Velora Bookings is a bookings and appointments platform made in Kenya by Genmars Tech for salons, spas, barbershops and beauty professionals.",
+            "Velora Bookings (getvelora.co.ke) is booking software made in Nairobi by Genmars Tech for salons, spas, barbershops and beauty professionals in Kenya.",
     },
     "/whats-new": {
         title: "What’s new",
@@ -98,32 +189,32 @@ export const PAGE_SEO: Record<string, PageSeo> = {
             "Consultations and treatments booked online, each with the time it really takes. Velora Bookings for beauty, skin and aesthetics clinics in Kenya.",
     },
     "/nails": {
-        title: "Booking app for nail techs and nail bars",
+        title: "Booking app for nail techs and nail bars in Kenya",
         description:
             "Clients pick a gel set, acrylics or a pedicure and a time you are free, straight from your link. Velora Bookings for nail techs and nail bars in Kenya.",
     },
     "/makeup": {
-        title: "Booking app for makeup artists",
+        title: "Booking app for makeup artists in Kenya",
         description:
             "Clients book a trial, an event look or a bridal session from your own link, and you never double-book a Saturday. Velora Bookings for makeup artists in Kenya.",
     },
     "/lashes": {
-        title: "Booking app for lash artists",
+        title: "Booking app for lash and brow artists in Kenya",
         description:
             "Clients book a classic set, a volume set or their refill from your link and know when the next one is due. Velora Bookings for lash artists in Kenya.",
     },
     "/braids": {
-        title: "Booking app for braiders",
+        title: "Booking app for braiders and hair stylists in Kenya",
         description:
             "Knotless, cornrows or locs: clients book the style and the time it really takes, so long sets never clash. Velora Bookings for braiders in Kenya.",
     },
     "/tattoo": {
-        title: "Booking app for tattoo artists",
+        title: "Booking app for tattoo artists in Kenya",
         description:
             "Clients book a consultation, a small piece or a long session straight from your link. Velora Bookings for tattoo artists and studios in Kenya.",
     },
     "/pro": {
-        title: "Booking app for beauty professionals",
+        title: "Booking app for beauty professionals in Kenya",
         description:
             "A booking page of your own, a calendar that respects your hours and a clear view of your week. Velora Bookings for independent beauty pros in Kenya.",
     },
@@ -177,8 +268,20 @@ export function siteJsonLd(siteUrl: string, prices: number[] = PLAN_PRICES_KES):
                 alternateName: SEO_BRAND.alternateNames,
                 url: `${siteUrl}/`,
                 logo: { "@type": "ImageObject", url: logo, width: 512, height: 512 },
+                description: SEO_BRAND.description,
+                slogan: SEO_BRAND.slogan,
+                address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
                 areaServed: { "@type": "Country", name: "Kenya" },
-                parentOrganization: { "@type": "Organization", name: SEO_BRAND.parentCompany },
+                knowsAbout: SEO_BRAND.keywords,
+                contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "customer support",
+                    telephone: SEO_BRAND.supportPhone,
+                    areaServed: "KE",
+                    availableLanguage: ["English", "Swahili"],
+                },
+                ...(SEO_BRAND.sameAs.length ? { sameAs: SEO_BRAND.sameAs } : {}),
+                parentOrganization: { "@type": "Organization", name: SEO_BRAND.parentCompany, url: SEO_BRAND.parentCompanyUrl },
             },
             {
                 "@type": "SoftwareApplication",
@@ -191,10 +294,14 @@ export function siteJsonLd(siteUrl: string, prices: number[] = PLAN_PRICES_KES):
                 applicationCategory: "BusinessApplication",
                 applicationSubCategory: "Appointment booking software",
                 operatingSystem: "Web, Android, iOS",
+                featureList: FEATURE_LIST,
+                keywords: SEO_BRAND.keywords.join(", "),
+                inLanguage: "en-KE",
+                countriesSupported: "KE",
                 areaServed: { "@type": "Country", name: "Kenya" },
                 audience: {
                     "@type": "BusinessAudience",
-                    audienceType: "Salons, barbershops, spas, beauty clinics and beauty professionals",
+                    audienceType: "Salons, barbershops, spas, nail bars, beauty clinics and beauty professionals in Kenya",
                 },
                 offers: {
                     "@type": "AggregateOffer",

@@ -6,6 +6,7 @@ import { PHOTOS } from "../../lib/photos";
 import { LeafSpray } from "../../components/Decor";
 import { BrushStroke, Lotus, Razor, SpaProps } from "./art";
 import { FinalCta } from "./parts";
+import { HOME_FAQ, SEO_BRAND } from "../../lib/seo";
 
 const EXPLORE = [
   { to: "/features", art: BookingArt, title: "Features", text: "Online booking, client records, team schedules and reminders." },
@@ -22,7 +23,7 @@ function Home() {
       {/* HERO */}
       <section className="hero2">
         <div className="hero2-content">
-          <p className="hero2-tag">For salons, barbershops, spas &amp; clinics</p>
+          <p className="hero2-tag">Velora Bookings · Salon &amp; spa booking in Kenya</p>
 
           <h1>
             Beautifully
@@ -35,9 +36,9 @@ function Home() {
           </h1>
 
           <p className="hero2-description">
-            Run your beauty business with less effort. Manage appointments, services, staff and
-            clients, while giving your customers a seamless way to discover and book your
-            services online.
+            Run your beauty business with less effort. Clients book online or on WhatsApp with no
+            account needed, reminders go out for you, and payments come in by M-Pesa. You keep
+            appointments, services, staff and clients in one calm place.
           </p>
 
           <div className="hero2-actions">
@@ -127,6 +128,30 @@ function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* COMMON QUESTIONS: the same list Google reads as an FAQ (seo.ts) */}
+      <section className="features-section home-faq" aria-labelledby="home-faq-title">
+        <div className="section-heading">
+          <span className="section-eyebrow">GOOD TO KNOW</span>
+          <h2 id="home-faq-title">
+            Questions about
+            <br />
+            <span>{SEO_BRAND.name}.</span>
+          </h2>
+          <p>
+            Online booking and appointment software for salons, barbershops, spas and beauty
+            professionals in Nairobi and across Kenya.
+          </p>
+        </div>
+        <dl className="home-faq-list">
+          {HOME_FAQ.map(({ q, a }) => (
+            <div key={q}>
+              <dt>{q}</dt>
+              <dd>{a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <FinalCta />

@@ -37,6 +37,7 @@ export const FEATURES: Feature[] = [
         summary: "Your own booking page, open day and night. Clients pick a service, a stylist and a time that is really free.",
         points: [
             "A link of your own to share on WhatsApp, Instagram or your Google profile",
+            "Clients book on WhatsApp or the web with no account to create and no app to download",
             "Only open slots show, with your working hours, breaks and buffers respected",
             "Deposits, holds and a cancellation policy your clients see before they book",
             "Clients reschedule or cancel from their own link, within your rules",
@@ -72,7 +73,7 @@ export const FEATURES: Feature[] = [
         title: "Reminders & insights",
         summary: "Fewer no-shows, and a clear view of how the business is doing.",
         points: [
-            "Booking confirmations and reminders sent for you, outside your quiet hours",
+            "Booking confirmations and WhatsApp reminders sent for you, outside your quiet hours",
             "A weekly summary of bookings and revenue in your inbox",
             "Revenue in KES by service and team member, and how busy each person is",
             "A log of every message sent, so nothing slips through",
