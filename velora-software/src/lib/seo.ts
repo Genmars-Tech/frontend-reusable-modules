@@ -18,7 +18,7 @@
 export const VELORA_SOCIALS: { key: string; label: string; handle: string; url: string }[] = [
     { key: "instagram", label: "Instagram", handle: "@velora_bookings", url: "https://www.instagram.com/velora_bookings/" },
     { key: "facebook", label: "Facebook", handle: "Velora Bookings", url: "https://www.facebook.com/velorabookings/" },
-    // { key: "tiktok", label: "TikTok", handle: "@...", url: "https://www.tiktok.com/@..." },
+    { key: "tiktok", label: "TikTok", handle: "@velora.bookings", url: "https://www.tiktok.com/@velora.bookings" },
 ];
 
 export const SEO_BRAND = {
