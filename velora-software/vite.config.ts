@@ -4,7 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { CATEGORY_ALIASES, CATEGORY_SLUGS } from './src/lib/categoryLinks.ts'
-import { PAGE_SEO, seoTitle, siteJsonLd } from './src/lib/seo.ts'
+import { faqJsonLd, HOME_FAQ, PAGE_SEO, SEO_BRAND, seoTitle, siteJsonLd } from './src/lib/seo.ts'
 
 const CATEGORY_PATHS = new Set<string>(CATEGORY_SLUGS.map((slug) => `/${slug}`))
 for (const path of CATEGORY_PATHS) {
@@ -39,7 +39,38 @@ function pageHtml(html: string, url: string, path: string) {
   html = setTag(html, 'name', 'twitter:title', 'content', fullTitle)
   html = setTag(html, 'name', 'twitter:description', 'content', description)
   html = setTag(html, 'property', 'og:url', 'content', pageUrl)
-  return setTag(html, 'rel', 'canonical', 'href', pageUrl)
+  html = setTag(html, 'rel', 'canonical', 'href', pageUrl)
+  if (path === '/') {
+    // The home page's common questions (shown on the page too), so Google reads them as an FAQ.
+    html = html.replace('</head>', `  ${jsonLdTag(faqJsonLd(url))}\n  </head>`)
+  }
+  return html.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${pageText(url, path)}</noscript>`)
+}
+
+const jsonLdTag = (data: object) =>
+  `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
+
+/**
+ * The page's heading, summary and links as plain HTML, for search engines and AI crawlers that
+ * do not run JavaScript. People with JavaScript never see it: the app draws the same page.
+ */
+function pageText(url: string, path: string) {
+  const { title, description } = PAGE_SEO[path]
+  const heading = path === '/' ? `${SEO_BRAND.name}: salon, barbershop &amp; spa booking software in Kenya` : escapeHtml(title)
+  const links = PUBLIC_PAGES.filter((p) => p !== path && !['/login', '/terms', '/privacy'].includes(p))
+    .map((p) => `<li><a href="${url}${p === '/' ? '/' : p}">${escapeHtml(p === '/' ? SEO_BRAND.name : PAGE_SEO[p].title)}</a></li>`)
+    .join('')
+  const faq =
+    path === '/'
+      ? `<h2>Questions about ${SEO_BRAND.name}</h2>` +
+        HOME_FAQ.map(({ q, a }) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join('')
+      : ''
+  return (
+    `<div style="font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; color: #26332c">` +
+    `<h1>${heading}</h1><p>${escapeHtml(description)}</p>${faq}` +
+    `<p>${SEO_BRAND.name} needs JavaScript to run. Please turn it on in your browser settings and reload the page.</p>` +
+    `<ul>${links}</ul><p>${SEO_BRAND.name} is made in Kenya by ${SEO_BRAND.parentCompany}.</p></div>`
+  )
 }
 
 /**
@@ -87,7 +118,7 @@ function siteUrl(url: string): Plugin {
     transformIndexHtml: (html) =>
       html
         .replaceAll('__SITE_URL__', url)
-        .replace('<!-- seo:json-ld -->', `<script type="application/ld+json">${JSON.stringify(siteJsonLd(url)).replaceAll('<', '\\u003c')}</script>`),
+        .replace('<!-- seo:json-ld -->', jsonLdTag(siteJsonLd(url))),
     generateBundle() {
       this.emitFile({
         type: 'asset',
