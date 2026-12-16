@@ -37,6 +37,7 @@ import type { CustomerSession, FavouriteService } from "../../types/customers";
 import { CustomerAuthForm, type AuthMode } from "./CustomerAuth";
 import { Alert, Field, PageLoading } from "../../components/ui";
 import { LostArt, SuccessArt } from "../../components/Illustrations";
+import MpesaPay from "../../components/MpesaPay";
 import { BookingOrnament } from "../../components/CategoryArt";
 import { BookingFooter, BookingShell, BookingTrust } from "../../components/BookingShell";
 import { WorkGallery } from "../../components/WorkGallery";
@@ -350,13 +351,16 @@ function BookingPage() {
         setStep("details");
     };
 
-    const deposit = service
-        ? service.deposit_amount !== null && business.policy.deposit_required
-            ? Number(service.deposit_amount)
-            : business.policy.deposit_required
-              ? (Number(service.price) * Number(business.policy.deposit_percentage)) / 100
-              : 0
-        : 0;
+    // The commitment fee paid by M-Pesa before the booking is set (the server works it out on newer versions).
+    const deposit = !service
+        ? 0
+        : service.commitment_fee !== undefined
+          ? Number(service.commitment_fee)
+          : !business.policy.deposit_required
+            ? 0
+            : service.deposit_amount !== null
+              ? Number(service.deposit_amount)
+              : (Number(service.price) * Number(business.policy.deposit_percentage)) / 100;
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
@@ -794,15 +798,24 @@ function BookingPage() {
                                 <div className="bk-success">
                                     <SuccessArt className="bk-success-art" />
                                     <h2 className="bkx-title">
-                                        {booking.status === "confirmed" ? "You're booked!" : booking.status === "held" ? "Your slot is on hold" : "Request received"}
+                                        {booking.status === "confirmed"
+                                            ? "You're booked!"
+                                            : booking.status === "held"
+                                              ? booking.commitment?.status === "submitted" ? "Payment being checked" : "Your slot is on hold"
+                                              : booking.status === "cancelled" ? "Booking not set" : "Request received"}
                                     </h2>
                                     <p className="bk-sub">
                                         {booking.status === "confirmed"
                                             ? "We've sent your confirmation. You'll get a reminder before your visit."
                                             : booking.status === "held"
-                                              ? `Pay the deposit of ${formatMoney(booking.deposit_amount)} to confirm. ${business.business_name} will share how to pay.`
+                                              ? booking.commitment?.status === "submitted"
+                                                  ? `Thank you! ${business.business_name} will confirm as soon as they see your payment.`
+                                                  : `One last step: pay the commitment fee by M-Pesa and send us the code.`
                                               : `${business.business_name} will confirm your booking shortly.`}
                                     </p>
+                                    {booking.status === "held" && (
+                                        <MpesaPay booking={booking} onUpdated={setBooking} timeZone={timeZone} clock={clock} />
+                                    )}
                                     <dl className="bk-summary" style={{ textAlign: "left" }}>
                                         <div><dt>Service</dt><dd>{booking.service_name}</dd></div>
                                         <div><dt>When</dt><dd>{formatWhen(booking.start, timeZone, clock)}</dd></div>
@@ -867,7 +880,7 @@ function BookingPage() {
                                             <dt>Price</dt>
                                             <dd>
                                                 {formatMoney(service.price)}
-                                                {deposit > 0 && <small>Deposit {formatMoney(deposit)} to hold your slot</small>}
+                                                {deposit > 0 && <small>Commitment fee {formatMoney(deposit)} by M-Pesa to confirm</small>}
                                             </dd>
                                         </div>
                                     )}
@@ -917,6 +930,7 @@ export function Policy({ business }: { business: Pick<PublicBusiness, "policy"> 
             You can cancel or reschedule online up to {p.cancellation_window_hours} hours before your appointment.
             {Number(p.cancellation_fee_percentage) > 0 && ` Late cancellations and missed appointments may be charged ${Number(p.cancellation_fee_percentage)}%.`}
             {p.late_arrival_grace_minutes > 0 && ` Please arrive on time; we can hold your slot for ${p.late_arrival_grace_minutes} minutes.`}
+            {p.deposit_required && p.mpesa && " Some bookings need a commitment fee, paid by M-Pesa straight to the business, before they are confirmed."}
             {p.policy_notes && <><br />{p.policy_notes}</>}
         </div>
     );

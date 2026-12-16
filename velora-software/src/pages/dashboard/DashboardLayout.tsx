@@ -35,6 +35,7 @@ import {
 } from "../../lib/api/bookings";
 import { useAuth } from "../../context/auth-context";
 import { PlanReminder } from "../../components/PlanReminder";
+import MpesaChecks from "./MpesaChecks";
 import { EarlyAccessTag } from "../../components/EarlyAccessTag";
 import { useBilling } from "../../context/billing-context";
 import { planNotice } from "../../lib/plans";
@@ -120,6 +121,8 @@ function DashboardLayout() {
     const [error, setError] = useState("");
     const [navOpen, setNavOpen] = useState(false);
     const [newBookings, setNewBookings] = useState<Booking[]>([]);
+    // M-Pesa codes customers sent that the owner has not checked yet.
+    const [mpesaWaiting, setMpesaWaiting] = useState(0);
     const [failedMessages, setFailedMessages] = useState(0);
     const [supportReplies, setSupportReplies] = useState(0);
     const { pathname } = useLocation();
@@ -369,7 +372,12 @@ function DashboardLayout() {
                             <NavLink key={item.to} to={item.to}>
                                 <item.icon />
                                 {item.to === "customers" ? clientWord(business, { capital: true }) : item.label}
-                                {item.to === "bookings" && newBookings.length > 0 && (
+                                {item.to === "bookings" && mpesaWaiting > 0 && (
+                                    <span className="v-nav-badge is-mpesa" aria-label={`${mpesaWaiting} M-Pesa payments to check`} title="M-Pesa payments to check">
+                                        {mpesaWaiting} M-Pesa
+                                    </span>
+                                )}
+                                {item.to === "bookings" && mpesaWaiting === 0 && newBookings.length > 0 && (
                                     <span className="v-nav-badge" aria-label={`${newBookings.length} new`}>
                                         {newBookings.length > 99 ? "99+" : newBookings.length}
                                     </span>
@@ -437,6 +445,7 @@ function DashboardLayout() {
                     <Suspense fallback={<Spinner label="Loading..." />}>
                         {/* Overview shows the same notice as a card of its own. */}
                         {!pathname.endsWith("/overview") && <PlanReminder payTo="plan" />}
+                        <MpesaChecks business={business} timeZone={policy.timezone} onCount={setMpesaWaiting} />
                         <div className="page-transition" key={pathname}>
                             <Outlet context={context} />
                         </div>

@@ -38,7 +38,9 @@ function BookingsPage() {
     const [bookings, setBookings] = useState<Booking[] | null>(null);
     const [error, setError] = useState("");
     // ?booking=<id> (used in the new-booking email) opens that booking.
-    const [openId, setOpenId] = useState<number | null>(() => Number(searchParams.get("booking")) || null);
+    const [chosenId, setOpenId] = useState<number | null>(null);
+    // A ?booking=<id> link (emails, the M-Pesa panel) opens that booking, also while the page is open.
+    const openId = chosenId ?? (Number(searchParams.get("booking")) || null);
     const [creating, setCreating] = useState<null | "booking" | "walk_in">(null);
     const [reload, setReload] = useState(0);
 
@@ -90,6 +92,13 @@ function BookingsPage() {
     }, [bookings, timeZone]);
 
     const refresh = () => setReload((n) => n + 1);
+
+    // An M-Pesa check answered from the panel above changes a booking here too.
+    useEffect(() => {
+        const onChanged = () => setReload((n) => n + 1);
+        window.addEventListener("velora:mpesa-changed", onChanged);
+        return () => window.removeEventListener("velora:mpesa-changed", onChanged);
+    }, []);
 
     return (
         <div className="dashboard-overview">
