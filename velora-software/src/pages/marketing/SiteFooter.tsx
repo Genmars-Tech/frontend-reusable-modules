@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Logo } from "../../components/Brand";
+import { KenyaShield, Logo } from "../../components/Brand";
 import { VeloraSocialLinks } from "../../components/SocialLinks";
 import { NAV_PAGES } from "./content";
 import { APP_VERSION } from "../../lib/version";
@@ -19,7 +19,7 @@ const FOOTER_TOPICS: [string, string][] = [
 
 function SiteFooter() {
     return (
-        <footer className="velora-footer">
+        <footer className="velora-footer ke-flag-edge">
             <Link to="/" className="velora-logo" aria-label="Velora home">
                 <Logo />
             </Link>
@@ -44,6 +44,10 @@ function SiteFooter() {
                     </Link>
                 ))}
             </nav>
+            <p className="ke-made">
+                <KenyaShield />
+                <span>Made in Nairobi, Kenya</span>
+            </p>
             <small>
                 © {new Date().getFullYear()} Velora Bookings, made in Kenya by Genmars Tech. All rights reserved. · <Link to="/terms">Terms</Link> ·{" "}
                 <Link to="/privacy">Privacy</Link> ·{" "}

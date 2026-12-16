@@ -7,20 +7,20 @@
     --v-bg: #f7f5ef;
     --v-surface: #fffefb;
     --v-surface-soft: #faf8f2;
-    --v-ink: #1f2b24;
-    --v-ink-soft: #33413a;
+    --v-ink: #16281c;
+    --v-ink-soft: #1c462a;
     --v-muted: #7f877f;
     --v-border: #ebe8de;
     --v-border-soft: #f0ede4;
-    --v-sage: #4f7058;
-    --v-sage-soft: #eaf0e6;
-    --v-sage-line: #c4d2c2;
-    --v-primary: #3e5948;
-    --v-primary-hover: #324a3b;
+    --v-sage: #208140;
+    --v-sage-soft: #e3f3e8;
+    --v-sage-line: #b9dbc4;
+    --v-primary: #1a6533;
+    --v-primary-hover: #145429;
     --v-amber: #b4761c;
     --v-amber-soft: #fcefdc;
-    --v-chart: #4f7058;
-    --v-card-shadow: 0 1px 2px rgba(31, 43, 36, 0.03), 0 8px 24px rgba(31, 43, 36, 0.04);
+    --v-chart: #208140;
+    --v-card-shadow: 0 1px 2px rgba(22, 40, 28, 0.03), 0 8px 24px rgba(22, 40, 28, 0.04);
     --v-radius: 18px;
 }
 
@@ -86,7 +86,7 @@
     gap: 12px;
     padding: 10px 12px;
     border-radius: 11px;
-    color: #2c3a32;
+    color: #203627;
     font-size: 14px;
 }
 
@@ -155,7 +155,7 @@
 
 .v-logout {
     margin-top: 18px;
-    color: #2c3a32;
+    color: #203627;
     font-size: 14px;
 }
 
@@ -214,7 +214,7 @@
 .overview-section-heading > span {
     border: 1px solid var(--v-border);
     background: var(--v-surface-soft);
-    color: #4b564e;
+    color: #2e5a3c;
 }
 
 .overview-stats {
@@ -267,7 +267,7 @@
 
 .v-status-confirmed,
 .v-status-sent,
-.v-status-delivered { background: #e7efe3; color: #3e6a49; }
+.v-status-delivered { background: #e0f2e6; color: #0d8033; }
 .v-status-pending,
 .v-status-queued,
 .v-status-retrying,
@@ -304,7 +304,7 @@
     line-height: 1;
 }
 
-.v-avatar-0 { background: #e5ece1; color: #3e5948; }
+.v-avatar-0 { background: #deefe4; color: #1a6533; }
 .v-avatar-1 { background: #f3e6d6; color: #8a5a2b; }
 .v-avatar-2 { background: #e9e2ef; color: #5d4a72; }
 .v-avatar-3 { background: #e0eaed; color: #36606b; }
@@ -377,7 +377,7 @@
     border: 1px solid var(--v-border);
     border-radius: 16px;
     background: var(--v-surface);
-    box-shadow: 0 18px 40px rgba(31, 43, 36, 0.12);
+    box-shadow: 0 18px 40px rgba(22, 40, 28, 0.12);
     animation: v-fade-in 0.12s ease;
 }
 
@@ -656,7 +656,7 @@
 
 .ov-stat-text p {
     margin: 0 0 4px;
-    color: #4b564e;
+    color: #2e5a3c;
     font-size: 13.5px;
 }
 
@@ -705,7 +705,7 @@
     font-weight: 500;
 }
 
-.ov-change.is-up { color: #3e7a4e; }
+.ov-change.is-up { color: #069436; }
 .ov-change.is-down { color: #b4543f; }
 .ov-change.is-flat { color: var(--v-muted); }
 
@@ -719,7 +719,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #4f8a5c;
+    background: #0da941;
 }
 
 /* Rows */
@@ -832,7 +832,7 @@
 .ov-timeline li:last-child::before { bottom: 50%; }
 
 .ov-timeline time {
-    color: #4b564e;
+    color: #2e5a3c;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
 }
@@ -876,7 +876,7 @@ button.ov-slot:hover {
 
 .ov-slot.is-free svg {
     margin-left: auto;
-    color: #5f6d63;
+    color: #38744c;
 }
 
 .ov-slot > div {
@@ -923,7 +923,7 @@ button.ov-slot:hover {
 .ov-table th {
     padding: 11px 8px;
     background: #f5f4ee;
-    color: #4b564e;
+    color: #2e5a3c;
     font-weight: 500;
     text-align: left;
     white-space: nowrap;
@@ -975,7 +975,7 @@ button.ov-slot:hover {
     top: 64px;
     right: -16px;
     width: 92px;
-    color: #a8bea9;
+    color: #9bcbab;
     opacity: 0.35;
     pointer-events: none;
 }
@@ -1046,7 +1046,7 @@ button.ov-slot:hover {
 }
 
 .ov-steps button:hover {
-    background: rgba(62, 89, 72, 0.05);
+    background: rgba(26, 101, 51, 0.05);
 }
 
 .ov-check {
@@ -1057,14 +1057,14 @@ button.ov-slot:hover {
     height: 20px;
     margin-top: 1px;
     box-sizing: border-box;
-    border: 1.5px solid #b9bdb3;
+    border: 1.5px solid #aac6b3;
     border-radius: 50%;
     color: #fff;
 }
 
 .ov-steps li.is-done .ov-check {
-    border-color: #4f8a5c;
-    background: #4f8a5c;
+    border-color: #0da941;
+    background: #0da941;
 }
 
 .ov-steps strong {
@@ -1101,7 +1101,7 @@ button.ov-slot:hover {
     border: none;
     border-radius: 999px;
     background: none;
-    color: #4b564e;
+    color: #2e5a3c;
     font: inherit;
     font-size: 12.5px;
     font-weight: 500;
@@ -1243,7 +1243,7 @@ button.ov-slot:hover {
     display: flex;
     min-height: 250px;
     border-radius: var(--v-radius);
-    background: radial-gradient(120% 90% at 85% 20%, #4f6c58 0%, #3e5948 45%, #2f4637 100%);
+    background: radial-gradient(120% 90% at 85% 20%, #237a40 0%, #1a6533 45%, #135027 100%);
     color: #fff;
     overflow: hidden;
 }
@@ -1461,7 +1461,7 @@ button.ov-slot:hover {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #3e5948 0%, rgba(62, 89, 72, 0.55) 22%, rgba(62, 89, 72, 0) 50%);
+    background: linear-gradient(90deg, #1a6533 0%, rgba(26, 101, 51, 0.55) 22%, rgba(26, 101, 51, 0) 50%);
     pointer-events: none;
 }
 
@@ -1487,12 +1487,12 @@ button.ov-slot:hover {
     margin-bottom: 18px;
     padding: 14px 16px;
     border-radius: 14px;
-    background: #f3f6f0;
+    background: #eef8f1;
 }
 
-.share-progress-head strong { display: block; color: #2b3a30; font-size: 14px; }
+.share-progress-head strong { display: block; color: #1f3627; font-size: 14px; }
 .share-progress-head small { color: var(--v-muted); font-size: 12.5px; }
-.share-progress .ov-progress { margin: 12px 0 0; background: #e1e6dc; }
+.share-progress .ov-progress { margin: 12px 0 0; background: #d9e9de; }
 
 .share-link {
     display: flex;
@@ -1504,8 +1504,8 @@ button.ov-slot:hover {
 .share-link .v-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
 .share-message { display: block; margin-bottom: 16px; }
-.share-chat > span { display: block; margin-bottom: 6px; color: #4b5a50; font-size: 12.5px; font-weight: 600; }
-.share-message span { display: block; margin-bottom: 6px; color: #4b5a50; font-size: 12.5px; font-weight: 600; }
+.share-chat > span { display: block; margin-bottom: 6px; color: #2b603c; font-size: 12.5px; font-weight: 600; }
+.share-message span { display: block; margin-bottom: 6px; color: #2b603c; font-size: 12.5px; font-weight: 600; }
 .share-message textarea { width: 100%; resize: vertical; font: inherit; font-size: 13.5px; }
 
 .share-actions {
@@ -1524,7 +1524,7 @@ button.ov-slot:hover {
     border: 1px solid #e4e5dc;
     border-radius: 12px;
     background: #fff;
-    color: #2b3a30;
+    color: #1f3627;
     font: inherit;
     font-size: 13.5px;
     font-weight: 600;
@@ -1533,9 +1533,9 @@ button.ov-slot:hover {
     transition: border-color 0.15s, background 0.15s;
 }
 
-.share-action:hover { border-color: #bdcdbf; background: #fafbf7; }
-.share-whatsapp { border-color: #354b37; background: #354b37; color: #fff; }
-.share-whatsapp:hover { background: #2b3e2d; border-color: #2b3e2d; }
+.share-action:hover { border-color: #b4d6bf; background: #fafbf7; }
+.share-whatsapp { border-color: #17542c; background: #17542c; color: #fff; }
+.share-whatsapp:hover { background: #1e3a27; border-color: #1e3a27; }
 
 /* Booking link readiness: what stops customers from booking online */
 .ov-ready {
@@ -1572,8 +1572,8 @@ button.ov-slot:hover {
     margin-bottom: 20px;
     padding: 12px 16px;
     border-radius: 14px;
-    background: #f3f6f0;
-    color: #3e5948;
+    background: #eef8f1;
+    color: #1a6533;
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
@@ -1583,19 +1583,19 @@ button.ov-slot:hover {
 .social-bio {
     margin: 4px 0 18px;
     padding: 14px 16px 4px;
-    border: 1px solid #e1e6dc;
+    border: 1px solid #d9e9de;
     border-radius: 14px;
     background: #fbfaf6;
 }
 .social-bio-head { margin-bottom: 12px; }
-.social-bio-head strong { display: block; color: #2b3a30; font-size: 14px; }
+.social-bio-head strong { display: block; color: #1f3627; font-size: 14px; }
 .social-bio-head small { color: var(--v-muted); font-size: 12.5px; }
 .social-bio-row { margin-bottom: 12px; }
 .social-bio-row .share-link { margin-bottom: 6px; }
 .social-bio-label {
     display: block;
     margin-bottom: 6px;
-    color: #4b5a50;
+    color: #2b603c;
     font-size: 12.5px;
     font-weight: 600;
 }
@@ -1606,11 +1606,11 @@ button.ov-slot:hover {
     height: 8px;
     margin-right: 7px;
     border-radius: 50%;
-    background: #627c69;
+    background: #32884f;
     vertical-align: 1px;
 }
 .social-bio-instagram::before { background: #c0587e; }
-.social-bio-tiktok::before { background: #26332c; }
+.social-bio-tiktok::before { background: #1b2f22; }
 .social-bio-how { margin: 0; color: var(--v-muted); font-size: 12px; line-height: 1.45; }
 .social-bio-compact { margin-top: 16px; }
 @media (max-width: 560px) {

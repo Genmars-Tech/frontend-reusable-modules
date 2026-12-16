@@ -1,0 +1,161 @@
+/* ------------------------------------------------------------------
+   Kenyan accents on the green theme.
+   The flag's black, red and white sit beside Velora's green as small,
+   deliberate details: the hairline before an eyebrow becomes a tiny
+   flag, the footer gets a flag edge and a Maasai shield maker's mark.
+   Nothing else changes. Success states stay green. Loads last.
+   ------------------------------------------------------------------ */
+
+:root {
+    --ke-black: #141414;
+    --ke-red: #b8232f;
+    --ke-white: #ffffff;
+    --ke-green: #1a6533;
+    /* Tiny horizontal flag for 2px rules: black, red, green. */
+    --ke-rule: linear-gradient(90deg, var(--ke-black) 0 33.4%, var(--ke-red) 33.4% 66.7%, var(--ke-green) 66.7% 100%);
+    /* The full flag as a band, top to bottom, with its white fimbriations. */
+    --ke-band: linear-gradient(
+        180deg,
+        var(--ke-black) 0 30%,
+        var(--ke-white) 30% 36%,
+        var(--ke-red) 36% 64%,
+        var(--ke-white) 64% 70%,
+        var(--ke-green) 70% 100%
+    );
+}
+
+/* ---------- Eyebrow hairlines become a small flag ---------- */
+
+.hero2-tag::before,
+.section-eyebrow::before,
+.final-cta > span::before,
+.final-cta > span::after,
+.section-heading .section-eyebrow::after,
+.login-eyebrow::before,
+.form-eyebrow::before,
+.adm-eyebrow::before,
+.v-tips-eyebrow::before,
+.bsx-eyebrow::before,
+.bsx-eyebrow::after,
+.v-early-access::before,
+.bkx-work-eyebrow::before {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ke-rule);
+    opacity: 1;
+}
+
+/* Rules on the right of a centred label read the other way, green first. */
+.final-cta > span::after,
+.section-heading .section-eyebrow::after,
+.bsx-eyebrow::after {
+    background: linear-gradient(90deg, var(--ke-green) 0 33.3%, var(--ke-red) 33.3% 66.6%, var(--ke-black) 66.6% 100%);
+}
+
+/* On the dark footer and dark bands the black segment would vanish: use white. */
+.velora-footer,
+.final-cta {
+    --ke-rule: linear-gradient(90deg, var(--ke-white) 0 33.4%, var(--ke-red) 33.4% 66.7%, var(--ke-green) 66.7% 100%);
+}
+
+/* ---------- Footer: flag edge + maker's mark ---------- */
+
+.ke-flag-edge {
+    position: relative;
+}
+
+.ke-flag-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--ke-band);
+}
+
+.velora-footer > p.ke-made {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: none;
+    margin: 0 auto 14px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ke-made .ke-shield {
+    width: 14px;
+    height: 19px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.ke-shield {
+    flex: none;
+}
+
+/* ---------- Variant B: a bolder flag ---------- */
+
+/* The wordmark's full stop in flag red. */
+.velora-logo span,
+.v-sidebar-logo span {
+    color: var(--ke-red) !important;
+}
+
+/* A thin flag band along the very top of the site header and the workspace sidebar. */
+.velora-header::before,
+.v-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--ke-band);
+    z-index: 2;
+}
+
+/* Wider eyebrow flags so the three colours read at a glance. */
+.hero2-tag::before,
+.section-eyebrow::before,
+.login-eyebrow::before,
+.form-eyebrow::before,
+.v-early-access::before {
+    width: 36px;
+    height: 3px;
+}
+
+/* ---------- Dot motif ----------
+   White dots in a V, like face paint on the brow (and the V of the Velora mark).
+   An original drawing; only on the dark green CTA band, faint. */
+
+:root {
+    --ke-dots: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 fill=%22%23fff%22><circle cx=%2230.0%22 cy=%2218.0%22 r=%222.6%22/><circle cx=%22170.0%22 cy=%2218.0%22 r=%222.6%22/><circle cx=%2238.8%22 cy=%2227.0%22 r=%222.6%22/><circle cx=%22161.2%22 cy=%2227.0%22 r=%222.6%22/><circle cx=%2247.5%22 cy=%2236.0%22 r=%222.6%22/><circle cx=%22152.5%22 cy=%2236.0%22 r=%222.6%22/><circle cx=%2256.2%22 cy=%2245.0%22 r=%222.6%22/><circle cx=%22143.8%22 cy=%2245.0%22 r=%222.6%22/><circle cx=%2265.0%22 cy=%2254.0%22 r=%222.6%22/><circle cx=%22135.0%22 cy=%2254.0%22 r=%222.6%22/><circle cx=%2273.8%22 cy=%2263.0%22 r=%222.6%22/><circle cx=%22126.2%22 cy=%2263.0%22 r=%222.6%22/><circle cx=%2282.5%22 cy=%2272.0%22 r=%222.6%22/><circle cx=%22117.5%22 cy=%2272.0%22 r=%222.6%22/><circle cx=%2291.2%22 cy=%2281.0%22 r=%222.6%22/><circle cx=%22108.8%22 cy=%2281.0%22 r=%222.6%22/><circle cx=%22100.0%22 cy=%2290.0%22 r=%222.6%22/><circle cx=%22100.0%22 cy=%2222.0%22 r=%222.2%22/><circle cx=%22100.0%22 cy=%2234.0%22 r=%222.2%22/><circle cx=%22100.0%22 cy=%2246.0%22 r=%222.2%22/><circle cx=%2223.4%22 cy=%2288.2%22 r=%221.6%22/><circle cx=%2230.4%22 cy=%2293.5%22 r=%221.6%22/><circle cx=%2239.2%22 cy=%2298.3%22 r=%221.6%22/><circle cx=%2249.5%22 cy=%22102.4%22 r=%221.6%22/><circle cx=%2261.0%22 cy=%22105.6%22 r=%221.6%22/><circle cx=%2273.4%22 cy=%22108.0%22 r=%221.6%22/><circle cx=%2286.5%22 cy=%22109.5%22 r=%221.6%22/><circle cx=%22100.0%22 cy=%22110.0%22 r=%221.6%22/><circle cx=%22113.5%22 cy=%22109.5%22 r=%221.6%22/><circle cx=%22126.6%22 cy=%22108.0%22 r=%221.6%22/><circle cx=%22139.0%22 cy=%22105.6%22 r=%221.6%22/><circle cx=%22150.5%22 cy=%22102.4%22 r=%221.6%22/><circle cx=%22160.8%22 cy=%2298.3%22 r=%221.6%22/><circle cx=%22169.6%22 cy=%2293.5%22 r=%221.6%22/><circle cx=%22176.6%22 cy=%2288.2%22 r=%221.6%22/></svg>");
+}
+
+.final-cta::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 132px;
+    background: var(--ke-dots) center / contain no-repeat;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.final-cta {
+    overflow: hidden;
+}
+
+.final-cta::after {
+    right: 36px;
+    bottom: 28px;
+}
+
+@media (max-width: 720px) {
+    .final-cta::after {
+        right: -30px;
+        bottom: -10px;
+        width: 160px;
+        height: 96px;
+    }
+}

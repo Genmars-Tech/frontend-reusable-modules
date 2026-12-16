@@ -4,7 +4,7 @@
 .bk-page {
     min-height: 100vh;
     background: #fafaf7;
-    color: #26342c;
+    color: #1b3022;
     font-family: "DM Sans", sans-serif;
 }
 
@@ -12,7 +12,7 @@
     position: relative;
     overflow: hidden;
     padding: 34px 16px 92px;
-    background: #354c3d;
+    background: #17562c;
     color: #fff;
 }
 
@@ -54,7 +54,7 @@
 .bk-hero-logo img { width: 100%; height: 100%; object-fit: cover; }
 
 .bk-eyebrow {
-    color: #c2d2c0;
+    color: #b6dcc3;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.8px;
@@ -90,7 +90,7 @@
     border: 1px solid #e9e9e1;
     border-radius: 20px;
     background: #fff;
-    box-shadow: 0 18px 50px rgba(38, 51, 44, 0.08);
+    box-shadow: 0 18px 50px rgba(27, 47, 34, 0.08);
 }
 
 .bk-steps {
@@ -106,7 +106,7 @@
     background: #ecede7;
 }
 
-.bk-steps span.done { background: #627c69; }
+.bk-steps span.done { background: #32884f; }
 
 .bk-card h2 {
     margin: 0 0 6px;
@@ -145,20 +145,20 @@
 }
 
 .bk-option:hover {
-    border-color: #bdcdbf;
+    border-color: #b4d6bf;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(38, 51, 44, 0.05);
+    box-shadow: 0 8px 20px rgba(27, 47, 34, 0.05);
 }
 
 .bk-option.active {
-    border-color: #354b37;
-    box-shadow: 0 0 0 1px #354b37;
+    border-color: #17542c;
+    box-shadow: 0 0 0 1px #17542c;
 }
 
 .bk-option strong {
     display: block;
     margin-bottom: 4px;
-    color: #2b3a30;
+    color: #1f3627;
     font-size: 15px;
 }
 
@@ -169,7 +169,7 @@
 }
 
 .bk-price {
-    color: #3e5948;
+    color: #1a6533;
     font-weight: 700;
     font-size: 14px;
     white-space: nowrap;
@@ -190,7 +190,7 @@
     border: 1px solid #ecece5;
     border-radius: 12px;
     background: #fff;
-    color: #2b3a30;
+    color: #1f3627;
     font: inherit;
     text-align: center;
     cursor: pointer;
@@ -198,9 +198,9 @@
 
 .bk-day small { display: block; color: #8b928a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
 .bk-day strong { display: block; margin: 3px 0; font-size: 19px; }
-.bk-day em { display: block; color: #627c69; font-size: 10.5px; font-style: normal; }
+.bk-day em { display: block; color: #32884f; font-size: 10.5px; font-style: normal; }
 .bk-day:disabled { opacity: 0.4; cursor: not-allowed; }
-.bk-day.active { border-color: #354b37; background: #354b37; color: #fff; }
+.bk-day.active { border-color: #17542c; background: #17542c; color: #fff; }
 .bk-day.active small, .bk-day.active em { color: rgba(255, 255, 255, 0.8); }
 
 .bk-summary {
@@ -210,11 +210,11 @@
     margin: 0 0 22px;
     padding: 18px;
     border-radius: 14px;
-    background: #f5f7f2;
+    background: #f1f8f3;
 }
 
 .bk-summary dt { color: #8b928a; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.bk-summary dd { margin: 3px 0 0; color: #2b3a30; font-size: 14px; font-weight: 600; }
+.bk-summary dd { margin: 3px 0 0; color: #1f3627; font-size: 14px; font-weight: 600; }
 
 .bk-actions {
     display: flex;
@@ -228,7 +228,7 @@
 .bk-back {
     border: none;
     background: none;
-    color: #627c69;
+    color: #32884f;
     font: inherit;
     font-size: 13.5px;
     font-weight: 600;
@@ -258,8 +258,8 @@
     height: 64px;
     margin: 0 auto 16px;
     border-radius: 50%;
-    background: #edf2ec;
-    color: #55745e;
+    background: #eaf4ed;
+    color: #258445;
 }
 
 .bk-footer {
@@ -269,7 +269,7 @@
     text-align: center;
 }
 
-.bk-footer a { color: #627c69; text-decoration: none; font-weight: 600; }
+.bk-footer a { color: #32884f; text-decoration: none; font-weight: 600; }
 
 @media (max-width: 640px) {
     .bk-card { padding: 20px 16px; }
@@ -328,12 +328,12 @@
     gap: 14px;
     margin-bottom: 24px;
     padding: 16px 18px;
-    border: 1px solid #dfe7dc;
+    border: 1px solid #d9eadf;
     border-radius: 14px;
-    background: #f3f6f0;
+    background: #eef8f1;
 }
 
-.bk-join strong { display: block; color: #2b3a30; font-size: 14.5px; }
+.bk-join strong { display: block; color: #1f3627; font-size: 14.5px; }
 .bk-join small { color: #6f776f; font-size: 12.5px; }
 .bk-join-actions { display: flex; align-items: center; gap: 14px; }
 
@@ -344,7 +344,7 @@
     align-items: center;
     gap: 8px;
     margin: 0 0 12px;
-    color: #3e5948;
+    color: #1a6533;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -362,7 +362,7 @@
     flex-direction: column;
     gap: 3px;
     padding: 14px 16px;
-    border: 1px solid #354b37;
+    border: 1px solid #17542c;
     border-radius: 14px;
     background: #fff;
     color: inherit;
@@ -373,10 +373,10 @@
     transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.bk-again-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(38, 51, 44, 0.08); }
-.bk-again-item strong { color: #2b3a30; font-size: 14.5px; }
+.bk-again-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27, 47, 34, 0.08); }
+.bk-again-item strong { color: #1f3627; font-size: 14.5px; }
 .bk-again-item small { color: #8b928a; font-size: 12px; }
-.bk-again-item span { margin-top: 6px; color: #627c69; font-size: 12.5px; font-weight: 700; }
+.bk-again-item span { margin-top: 6px; color: #32884f; font-size: 12.5px; font-weight: 700; }
 
 .bk-auth-tabs {
     display: inline-flex;
@@ -384,7 +384,7 @@
     margin-bottom: 20px;
     padding: 4px;
     border-radius: 999px;
-    background: #f1f3ed;
+    background: #ebf5ee;
 }
 
 .bk-auth-tabs button {
@@ -399,7 +399,7 @@
     cursor: pointer;
 }
 
-.bk-auth-tabs button.active { background: #fff; color: #2b3a30; box-shadow: 0 2px 8px rgba(38, 51, 44, 0.08); }
+.bk-auth-tabs button.active { background: #fff; color: #1f3627; box-shadow: 0 2px 8px rgba(27, 47, 34, 0.08); }
 .bk-auth-help { margin-top: 16px; }
 
 .bk-password { position: relative; display: block; }
@@ -426,13 +426,13 @@
     gap: 10px;
     padding: 14px 16px;
     border-radius: 12px;
-    background: #f5f7f2;
-    color: #4b5a50;
+    background: #f1f8f3;
+    color: #2b603c;
     font-size: 13.5px;
 }
 
 .bk-booking-as span { flex: 1; min-width: 200px; }
-.bk-booking-as strong { color: #2b3a30; }
+.bk-booking-as strong { color: #1f3627; }
 
 .bk-save-account {
     padding: 14px 16px;
@@ -445,15 +445,15 @@
 .bk-save-account .v-hint { margin: 10px 0 0; }
 
 .bk-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
-.bk-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: #354b37; }
-.bk-check strong { display: block; color: #2b3a30; font-size: 14px; }
+.bk-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: #17542c; }
+.bk-check strong { display: block; color: #1f3627; font-size: 14px; }
 .bk-check small { color: #8b928a; font-size: 12.5px; }
 
 .bk-link {
     padding: 0;
     border: none;
     background: none;
-    color: #3e5948;
+    color: #1a6533;
     font: inherit;
     font-weight: 700;
     text-decoration: underline;
@@ -486,7 +486,7 @@
 }
 
 .bk-history-item > div:first-child { flex: 1; min-width: 200px; }
-.bk-history-item strong { display: block; color: #2b3a30; font-size: 14.5px; }
+.bk-history-item strong { display: block; color: #1f3627; font-size: 14.5px; }
 .bk-history-item small { color: #8b928a; font-size: 12.5px; }
 .bk-history-actions .v-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 
@@ -510,6 +510,6 @@
 }
 
 .bk-closed strong { color: #5e4316; font-size: 14.5px; }
-.bk-closed a { color: #3e5948; font-weight: 700; }
+.bk-closed a { color: #1a6533; font-weight: 700; }
 .bk-option:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
 .bk-option:disabled .bk-price { color: #a5aba4; }

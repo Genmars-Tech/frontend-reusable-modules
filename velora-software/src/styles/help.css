@@ -39,8 +39,8 @@
 .help-contact-card:hover,
 .help-contact-card:focus-visible {
   transform: translateY(-2px);
-  border-color: #cfd8cb;
-  box-shadow: 0 1px 2px rgba(29, 40, 34, .04), 0 18px 40px rgba(29, 40, 34, .1);
+  border-color: #c3e0cd;
+  box-shadow: 0 1px 2px rgba(21, 37, 26, .04), 0 18px 40px rgba(21, 37, 26, .1);
 }
 
 .help-contact-card > svg {
@@ -76,7 +76,7 @@
 }
 
 .help-contact-icon.is-whatsapp {
-  background: #e7efe4;
+  background: #e1f2e7;
   color: var(--velora-green-dark);
 }
 
@@ -114,7 +114,7 @@
 .help-video-frame {
   overflow: hidden;
   border-radius: 18px;
-  background: #3e5948;
+  background: #1a6533;
   aspect-ratio: 16 / 9;
 }
 
@@ -129,7 +129,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #3e5948;
+  background: #1a6533;
 }
 
 .help-tutorial-text {
@@ -178,7 +178,7 @@
   border: 0;
   border-radius: 12px;
   background: none;
-  color: #3c4740;
+  color: #244a31;
   font: inherit;
   font-size: 14px;
   text-align: left;
@@ -191,7 +191,7 @@
 }
 
 .help-chapters button.is-current {
-  background: #e7efe4;
+  background: #e1f2e7;
   color: var(--velora-green-dark);
   font-weight: 600;
 }
@@ -281,7 +281,7 @@
 
 /* Dashboard sidebar help card: the phone number is tappable. */
 .v-help-phone {
-  color: var(--v-ink, #26332c);
+  color: var(--v-ink, #1b2f22);
   font-weight: 600;
   white-space: nowrap;
 }

@@ -16,24 +16,24 @@
     border: 1px solid var(--v-border, #e5e5dd);
     border-radius: 12px;
     background: var(--v-surface, #fff);
-    color: var(--v-ink, #292e28);
+    color: var(--v-ink, #1e2a22);
     font: inherit;
     text-align: left;
     cursor: pointer;
     transition: border-color .15s, box-shadow .15s, background .15s;
 }
 
-.btp-option:hover { border-color: #c9d0c3; }
+.btp-option:hover { border-color: #bbd8c5; }
 
 .btp-option:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(130, 151, 123, .22);
+    box-shadow: 0 0 0 3px rgba(85, 189, 120, .22);
 }
 
 .btp-option.is-picked {
-    border-color: var(--v-primary, #3e5948);
-    background: #f2f5ef;
-    box-shadow: inset 0 0 0 1px var(--v-primary, #3e5948);
+    border-color: var(--v-primary, #1a6533);
+    background: #edf7f0;
+    box-shadow: inset 0 0 0 1px var(--v-primary, #1a6533);
 }
 
 .btp-option.is-other { border-style: dashed; }
@@ -46,12 +46,12 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: #eef1ea;
-    color: var(--v-primary, #3e5948);
+    background: #e8f3ec;
+    color: var(--v-primary, #1a6533);
 }
 
 .btp-option.is-picked .btp-icon {
-    background: var(--v-primary, #3e5948);
+    background: var(--v-primary, #1a6533);
     color: #fff;
 }
 
@@ -86,7 +86,7 @@
     padding: 18px;
     border: 1px solid var(--v-border, #e5e5dd);
     border-radius: 14px;
-    background: #fafbf8;
+    background: #f7fcf9;
 }
 
 .starter-head {
@@ -103,9 +103,9 @@
 .starter-all {
     flex: none;
     padding: 9px 14px;
-    border: 1px solid var(--v-primary, #3e5948);
+    border: 1px solid var(--v-primary, #1a6533);
     border-radius: 999px;
-    background: var(--v-primary, #3e5948);
+    background: var(--v-primary, #1a6533);
     color: #fff;
     font: inherit;
     font-size: 13px;
@@ -152,9 +152,9 @@
 }
 
 .starter-add {
-    border: 1px solid var(--v-primary, #3e5948);
+    border: 1px solid var(--v-primary, #1a6533);
     background: #fff;
-    color: var(--v-primary, #3e5948);
+    color: var(--v-primary, #1a6533);
 }
 
 .starter-edit {
@@ -171,7 +171,7 @@
     gap: 4px;
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--v-sage, #4f7058);
+    color: var(--v-sage, #208140);
 }
 
 @media (max-width: 560px) {

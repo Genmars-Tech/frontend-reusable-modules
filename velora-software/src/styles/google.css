@@ -6,9 +6,9 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    border: 1px solid #dfe3da;
+    border: 1px solid #d7e6dc;
     background: #fff;
-    color: #2b3a30;
+    color: #1f3627;
     font-family: inherit;
     font-weight: 700;
     text-decoration: none;
@@ -17,13 +17,13 @@
 }
 
 .google-btn:hover {
-    border-color: #405b49;
-    box-shadow: 0 6px 18px rgba(38, 51, 44, 0.08);
+    border-color: #1b6734;
+    box-shadow: 0 6px 18px rgba(27, 47, 34, 0.08);
     transform: translateY(-1px);
 }
 
 .google-btn:focus-visible {
-    outline: 2px solid #405b49;
+    outline: 2px solid #1b6734;
     outline-offset: 2px;
 }
 

@@ -11,9 +11,9 @@ import type { ReactNode } from "react";
  * when the picture carries meaning the text around it does not.
  */
 
-const INK = "#3e5948";
-const SAGE = "#a8bea9";
-const MIST = "#edf2ec";
+const INK = "#1a6533";
+const SAGE = "#9bcbab";
+const MIST = "#eaf4ed";
 const SAND = "#efe6d6";
 const PAPER = "#ffffff";
 

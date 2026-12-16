@@ -38,8 +38,8 @@
     animation: mp-pulse 1.8s ease-in-out infinite;
 }
 @keyframes mp-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(79, 112, 88, 0.3); }
-    50% { box-shadow: 0 0 0 8px rgba(79, 112, 88, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(32, 129, 64, 0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(32, 129, 64, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .mp-pulse { animation: none; } }
 
@@ -144,7 +144,7 @@
     background: var(--v-surface);
     color: var(--v-ink);
 }
-.mp-input input:focus { outline: none; border-color: var(--v-sage); box-shadow: 0 0 0 3px rgba(79, 112, 88, 0.14); }
+.mp-input input:focus { outline: none; border-color: var(--v-sage); box-shadow: 0 0 0 3px rgba(32, 129, 64, 0.14); }
 .mp-input input[aria-invalid="true"] { border-color: var(--v-danger); }
 .mp-input .v-btn { white-space: nowrap; }
 .mp-help, .mp-error { margin: 8px 0 0 !important; font-size: 13px !important; }
