@@ -97,10 +97,10 @@ export function MpesaCheckCard({
             </div>
             {claim.status === "submitted" ? (
                 <div className="mpc-actions">
-                    <button className="v-btn v-btn-small mpc-paid" disabled={busy} onClick={() => answer(true)}>
+                    <button className="v-btn v-btn-small" disabled={busy} onClick={() => answer(true)}>
                         <Check size={16} /> Paid
                     </button>
-                    <button className="v-btn v-btn-small v-btn-ghost mpc-not" disabled={busy} onClick={() => answer(false)}>
+                    <button className="v-btn v-btn-small v-btn-danger" disabled={busy} onClick={() => answer(false)}>
                         <X size={16} /> Not received
                     </button>
                 </div>
