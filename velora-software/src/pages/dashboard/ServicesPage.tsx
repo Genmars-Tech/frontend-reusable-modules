@@ -81,7 +81,7 @@ function ServicesPage() {
                                     <th className="v-num">Duration</th>
                                     <th className="v-num">Buffers</th>
                                     <th className="v-num">Price</th>
-                                    <th className="v-num">Deposit</th>
+                                    <th className="v-num">Commitment fee</th>
                                     <th>Bookable</th>
                                     <th />
                                 </tr>
@@ -100,12 +100,14 @@ function ServicesPage() {
                                                 : "—"}
                                         </td>
                                         <td data-label="Price" className="v-num">{formatMoney(s.price)}</td>
-                                        <td data-label="Deposit" className="v-num">
+                                        <td data-label="Commitment fee" className="v-num">
                                             {!policy.deposit_required
                                                 ? "—"
-                                                : s.deposit_amount !== null
+                                                : s.deposit_amount !== null && Number(s.deposit_amount) > 0
                                                   ? formatMoney(s.deposit_amount)
-                                                  : `${Number(policy.deposit_percentage)}%`}
+                                                  : policy.deposit_scope === "selected"
+                                                    ? "None"
+                                                    : `${Number(policy.deposit_percentage)}%`}
                                         </td>
                                         <td data-label="Bookable">
                                             <label className="v-check">
@@ -157,7 +159,7 @@ function ServiceModal({
     onClose: () => void;
     onSaved: () => void;
 }) {
-    const { business } = useDashboard();
+    const { business, policy } = useDashboard();
     const [form, setForm] = useState({
         service_name: service?.service_name || "",
         service_description: service?.service_description || "",
@@ -252,7 +254,14 @@ function ServiceModal({
                     <Field label="Cleanup time after (minutes)" tip="buffer_after_minutes" error={errors.buffer_after_minutes}>
                         <input type="number" min="0" step="5" value={form.buffer_after_minutes} onChange={(e) => set("buffer_after_minutes", e.target.value)} />
                     </Field>
-                    <Field label="Fixed deposit" tip="deposit_amount" hint="Leave empty to use the deposit % from Settings" error={errors.deposit_amount}>
+                    <Field
+                        label="Commitment fee (KES)"
+                        tip="deposit_amount"
+                        hint={policy.deposit_scope === "selected"
+                            ? "Paid by M-Pesa before the booking is set. Leave empty for no fee on this service"
+                            : "Paid by M-Pesa before the booking is set. Leave empty to use the % from Settings"}
+                        error={errors.deposit_amount}
+                    >
                         <input type="number" min="0" step="0.01" value={form.deposit_amount} onChange={(e) => set("deposit_amount", e.target.value)} />
                     </Field>
                     <Field label="Visibility">

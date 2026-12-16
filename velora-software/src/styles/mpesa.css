@@ -1,0 +1,218 @@
+/* Commitment fees by M-Pesa: the customer's pay card (booking page, manage link),
+   the owner's "payments to check" panel and the admin console page.
+   Kenyan palette: maroon #8a1538, deep green #0f3d2e, success green #0e6b3e, gold #e0a030. */
+
+.mp-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin: 18px 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid #ecdcc6;
+    background: #fbf5ee;
+    color: #1f2b24;
+    text-align: left;
+}
+.mp-card > div > strong { display: block; font-size: 16px; color: #0f3d2e; }
+.mp-steps strong { color: #0f3d2e; }
+.mp-card p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #4b544d; }
+.mp-card > svg { flex: none; margin-top: 2px; }
+.mp-card.is-done { background: #eaf5ee; border-color: #bcdcc8; }
+.mp-card.is-done > svg { color: #0e6b3e; }
+.mp-card.is-rejected { background: #f9e6eb; border-color: #f0c5d2; }
+.mp-card.is-rejected > svg { color: #8a1538; }
+.mp-card.is-waiting { background: #fff8ea; border-color: #f2dcae; }
+.mp-card.is-compact { margin: 0 0 16px; }
+
+.mp-pulse {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0a030;
+    color: #fff;
+    animation: mp-pulse 1.8s ease-in-out infinite;
+}
+@keyframes mp-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(224, 160, 48, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(224, 160, 48, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .mp-pulse { animation: none; } }
+
+.mp-code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: #0f3d2e;
+}
+
+/* The pay card */
+.mp-card.is-pay { display: block; padding: 0; overflow: hidden; background: #fffdf9; }
+.mp-head { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px 14px; background: #0f3d2e; color: #fbf5ee; }
+.mp-head h3 { margin: 0; font-size: 20px; color: #fff; font-family: inherit; }
+.mp-head p { margin: 4px 0 0; color: #d9e6dd; font-size: 14px; }
+.mp-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #0e6b3e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.mp-timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 10px 20px;
+    background: #fff4dc;
+    color: #7a4f0e !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid #f2dcae;
+}
+.mp-timer.is-urgent { background: #f9e6eb; color: #8a1538 !important; border-color: #f0c5d2; }
+
+.mp-steps { padding: 16px 20px 4px; }
+.mp-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: mp; display: grid; gap: 12px; }
+.mp-steps li { counter-increment: mp; position: relative; padding-left: 34px; font-size: 14px; line-height: 1.5; color: #33413a; }
+.mp-steps li::before {
+    content: counter(mp);
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f9e6eb;
+    color: #8a1538;
+    font-weight: 700;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+}
+.mp-rows { display: grid; gap: 8px; }
+.mp-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "label copy" "value copy";
+    align-items: center;
+    column-gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #ecdcc6;
+    border-radius: 12px;
+    background: #fbf5ee;
+}
+.mp-row-label { grid-area: label; font-size: 12px; color: #7f877f; text-transform: uppercase; letter-spacing: 0.05em; }
+.mp-row-value { grid-area: value; font-size: 18px; color: #0f3d2e; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.mp-row.is-big .mp-row-value { font-size: 22px; }
+.mp-copy {
+    grid-area: copy;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid #d9c6ad;
+    background: #fff;
+    color: #8a1538;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.mp-copy:hover { background: #f9e6eb; }
+
+.mp-form { padding: 14px 20px 20px; }
+.mp-form label { display: block; font-weight: 700; font-size: 14px; color: #0f3d2e; margin-bottom: 6px; }
+.mp-input { display: flex; gap: 8px; }
+.mp-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid #d9c6ad;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px; /* 16px keeps iPhone from zooming in */
+    letter-spacing: 0.04em;
+    background: #fff;
+}
+.mp-input input:focus { outline: none; border-color: #8a1538; box-shadow: 0 0 0 3px rgba(138, 21, 56, 0.12); }
+.mp-input input[aria-invalid="true"] { border-color: #b42318; }
+.mp-input .v-btn { white-space: nowrap; }
+.mp-help, .mp-error { margin: 8px 0 0 !important; font-size: 13px !important; }
+.mp-error { color: #b42318 !important; }
+
+/* Owner: payments to check */
+.mpc-panel {
+    margin: 28px 32px 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #fff8ea;
+    border: 1px solid #f2dcae;
+    box-shadow: 0 1px 2px rgba(31, 43, 36, 0.03), 0 8px 24px rgba(31, 43, 36, 0.04);
+}
+.mpc-panel > header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.mpc-panel h2 { margin: 0; font-size: 19px; color: #0f3d2e; }
+.mpc-panel header p { margin: 3px 0 0; font-size: 14px; color: #4b544d; }
+.mpc-list { display: grid; gap: 10px; }
+.mpc-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #f0e2c4;
+}
+.mpc-code { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding-right: 16px; border-right: 1px dashed #ecdcc6; }
+.mpc-code small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #7f877f; }
+.mpc-code strong { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 0.08em; color: #0f3d2e; }
+.mpc-code .mp-copy { padding: 4px 9px; font-size: 12px; }
+.mpc-info { display: grid; gap: 3px; font-size: 14px; min-width: 0; }
+.mpc-info strong { font-size: 16px; color: #1f2b24; }
+.mpc-info a { color: #8a1538; font-weight: 600; }
+.mpc-warn { display: inline-flex; gap: 5px; align-items: center; color: #8a1538; font-weight: 600; }
+.mpc-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.mpc-actions .v-btn { display: inline-flex; align-items: center; gap: 6px; }
+.mpc-actions .mpc-paid { background: #0e6b3e; border-color: #0e6b3e; color: #fff; }
+.mpc-actions .mpc-paid:hover { background: #0b5631; }
+.mpc-actions .mpc-not { color: #8a1538; border-color: #e7b9c7; }
+.mpc-result { display: inline-flex; gap: 5px; align-items: center; font-weight: 700; font-size: 14px; }
+.mpc-result.is-confirmed { color: #0e6b3e; }
+.mpc-result.is-rejected { color: #8a1538; }
+.mpc-in-modal { margin: 0 0 16px; }
+.mpc-in-modal .mpc-card { grid-template-columns: auto 1fr; }
+.mpc-in-modal .mpc-actions { grid-column: 1 / -1; justify-content: flex-start; }
+.mpc-in-modal .mpc-card { background: #fff8ea; }
+
+.v-nav-badge.is-mpesa { background: #e0a030; color: #2b1d05; font-size: 10.5px; padding: 0 7px; width: auto; }
+
+.v-fee-intro { margin: -4px 0 14px; font-size: 14px; max-width: 760px; }
+
+/* Admin */
+.adm-link { border: 0; background: none; padding: 0; color: #8a1538; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.adm-warn { color: #8a1538; }
+
+@media (max-width: 720px) {
+    .mpc-card { grid-template-columns: 1fr; gap: 10px; }
+    .mpc-panel { margin: 16px 14px 0; padding: 16px 14px; }
+    .mpc-panel > header { flex-direction: column; gap: 8px; }
+    .mpc-code { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; border-right: 0; border-bottom: 1px dashed #ecdcc6; padding: 0 0 10px; }
+    .mpc-code small { flex-basis: 100%; }
+    .mpc-actions { justify-content: stretch; }
+    .mpc-actions .v-btn { flex: 1; justify-content: center; }
+    .mp-input { flex-direction: column; }
+    .mp-head { padding: 16px; flex-direction: column; gap: 10px; }
+    .mp-head h3 { font-size: 19px; }
+    .mp-steps, .mp-form { padding-left: 16px; padding-right: 16px; }
+    .mp-timer { padding: 10px 16px; }
+}

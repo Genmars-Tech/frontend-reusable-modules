@@ -303,6 +303,56 @@ export const adminUser = (id: number) => get<UserDetail>(`ops/admin/users/${id}/
 export const userAction = async (id: number, action: string, extra: Params = {}) =>
     (await backendClient.post<UserDetail>(`ops/admin/users/${id}/action/`, { action, ...extra })).data;
 
+export interface CommitmentFeeRow {
+    id: number;
+    code: string;
+    amount: string;
+    status: "submitted" | "confirmed" | "rejected";
+    status_label: string;
+    business: { id: number; name: string; slug: string };
+    customer: string;
+    customer_phone: string;
+    service: string;
+    start: string;
+    booking_status: string;
+    channel: string;
+    reviewed_via: string;
+    reviewed_by: Person | null;
+    note: string;
+    submitted_at: string;
+    reviewed_at: string | null;
+    minutes_waited: number;
+}
+
+export interface CommitmentFees extends Paged<CommitmentFeeRow> {
+    summary: {
+        waiting: number;
+        slow: number;
+        confirmed_30d: number;
+        rejected_30d: number;
+        confirmed_amount_30d: number | string;
+        average_minutes_to_answer: number | null;
+        reused_codes_30d: number;
+        businesses_using: number;
+    };
+    reused: {
+        code: string;
+        business: { id: number; name: string; slug: string };
+        customer: string;
+        customer_phone: string;
+        at: string;
+        original_business: number | null;
+    }[];
+    by_business: {
+        business: { id: number; name: string; slug: string };
+        total: number;
+        confirmed: number;
+        rejected: number;
+        waiting: number;
+    }[];
+}
+
+export const adminCommitmentFees = (p: Params) => get<CommitmentFees>("ops/admin/commitment-fees/", p);
 export const adminPayments = (p: Params) => get<Paged<PaymentRow>>("ops/admin/payments/", p);
 export const adminMessages = (p: Params) => get<Paged<MessageRow>>("ops/admin/notifications/", p);
 export const retryMessage = async (id: number) =>

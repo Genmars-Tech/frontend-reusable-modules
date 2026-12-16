@@ -6,6 +6,8 @@ import type {
     Booking,
     BookingEvent,
     BookingPolicy,
+    Commitment,
+    CommitmentList,
     Customer,
     Location,
     NotificationLog,
@@ -328,6 +330,19 @@ export const rescheduleManagedBooking = async (token: string, start: string, sta
 
 export const confirmManagedBooking = async (token: string) =>
     (await backendClient.post<PublicBooking>(`bk/public/manage/${token}/confirm/`)).data;
+
+/** The customer sends the M-Pesa code (or the whole M-Pesa message) for the commitment fee. */
+export const sendMpesaCode = async (token: string, code: string) =>
+    (await backendClient.post<PublicBooking>(`bk/public/manage/${token}/mpesa/`, { code })).data;
+
+/** M-Pesa codes customers sent (status "submitted" = waiting for the owner's check). */
+export const getCommitments = async (business: number, status?: Commitment["status"]) =>
+    (await backendClient.get<CommitmentList>("bk/commitments/", { params: clean({ business, status }) })).data;
+
+/** The owner checked their M-Pesa: paid confirms the booking, not paid lets it go. */
+export const decideCommitment = async (business: number, id: number, paid: boolean, reason = "") =>
+    (await backendClient.post<Commitment>(`bk/commitments/${id}/decide/`, { paid, reason }, { params: { business } }))
+        .data;
 
 export const updateManagedPreferences = async (token: string, prefs: Record<string, boolean>) =>
     (await backendClient.post<Record<string, boolean>>(`bk/public/manage/${token}/preferences/`, prefs)).data;

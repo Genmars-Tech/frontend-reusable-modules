@@ -232,28 +232,72 @@ function PolicySection() {
                     </Field>
                 </div>
 
-                <h3 className="v-subheading">Deposits</h3>
+                <h3 className="v-subheading">Commitment fee (M-Pesa)</h3>
+                <p className="v-muted v-fee-intro">
+                    Ask customers to pay a commitment fee to your own M-Pesa before a booking is set. They send you the
+                    M-Pesa code, you check your M-Pesa messages and tap <strong>Paid</strong> or <strong>Not received</strong>.
+                    Money goes straight to you; Velora never holds it.
+                </p>
                 <div className="v-form-grid v-form-grid-3">
-                    <Field label="Deposit" tip="deposit_required">
+                    <Field label="Commitment fee" tip="deposit_required">
                         <label className="v-check" style={{ paddingTop: 10 }}>
                             <input type="checkbox" checked={form.deposit_required} onChange={(e) => set("deposit_required", e.target.checked)} />
-                            Require a deposit for online bookings
+                            Ask for a commitment fee before bookings are set
                         </label>
                     </Field>
-                    <Field label="Deposit (% of price)" tip="deposit_percentage" error={errors.deposit_percentage} hint="Services can set a fixed amount instead">
-                        <input type="number" min="0" max="100" disabled={!form.deposit_required} value={form.deposit_percentage} onChange={(e) => set("deposit_percentage", e.target.value)} />
+                    <Field label="Which services" tip="deposit_scope" error={errors.deposit_scope}>
+                        <select disabled={!form.deposit_required} value={form.deposit_scope || "all"} onChange={(e) => set("deposit_scope", e.target.value as BookingPolicy["deposit_scope"])}>
+                            <option value="all">Every service</option>
+                            <option value="selected">Only services I give an amount</option>
+                        </select>
                     </Field>
-                    <Field label="Hold the slot for (minutes)" tip="hold_minutes" hint="Unpaid bookings are released after this">
+                    <Field
+                        label="Fee (% of price)"
+                        tip="deposit_percentage"
+                        error={errors.deposit_percentage}
+                        hint={form.deposit_scope === "selected" ? "Set each amount on the Services page" : "Or set a fixed amount per service on the Services page"}
+                    >
+                        <input type="number" min="0" max="100" disabled={!form.deposit_required || form.deposit_scope === "selected"} value={form.deposit_percentage} onChange={(e) => set("deposit_percentage", e.target.value)} />
+                    </Field>
+                    <Field label="Customers pay by" tip="mpesa_method" error={errors.mpesa_method}>
+                        <select disabled={!form.deposit_required} value={form.mpesa_method || "till"} onChange={(e) => set("mpesa_method", e.target.value as BookingPolicy["mpesa_method"])}>
+                            <option value="till">Buy Goods (Till number)</option>
+                            <option value="paybill">Paybill</option>
+                            <option value="phone">Send Money (phone number)</option>
+                        </select>
+                    </Field>
+                    <Field
+                        label={form.mpesa_method === "phone" ? "M-Pesa phone number" : form.mpesa_method === "paybill" ? "Paybill number" : "Till number"}
+                        tip="mpesa_number"
+                        error={errors.mpesa_number}
+                    >
+                        <input
+                            inputMode="numeric"
+                            disabled={!form.deposit_required}
+                            value={form.mpesa_number || ""}
+                            placeholder={form.mpesa_method === "phone" ? "0712 345 678" : form.mpesa_method === "paybill" ? "e.g. 247247" : "e.g. 5123456"}
+                            onChange={(e) => set("mpesa_number", e.target.value)}
+                        />
+                    </Field>
+                    {form.mpesa_method === "paybill" ? (
+                        <Field label="Account number" tip="mpesa_account" error={errors.mpesa_account} hint="What customers type as the account">
+                            <input disabled={!form.deposit_required} value={form.mpesa_account || ""} onChange={(e) => set("mpesa_account", e.target.value)} />
+                        </Field>
+                    ) : null}
+                    <Field label="Name M-Pesa shows" tip="mpesa_name" error={errors.mpesa_name} hint="So customers know they are paying the right place">
+                        <input disabled={!form.deposit_required} value={form.mpesa_name || ""} placeholder={business.business_name.toUpperCase()} onChange={(e) => set("mpesa_name", e.target.value)} />
+                    </Field>
+                    <Field label="Time to pay (minutes)" tip="hold_minutes" hint="The slot is released if no M-Pesa code arrives by then">
                         <input type="number" min="5" disabled={!form.deposit_required} value={form.hold_minutes} onChange={num("hold_minutes")} />
                     </Field>
                     <Field label="Refunds" tip="refund_deposit">
                         <label className="v-check" style={{ paddingTop: 10 }}>
                             <input type="checkbox" checked={form.refund_deposit_on_cancellation} onChange={(e) => set("refund_deposit_on_cancellation", e.target.checked)} />
-                            Refund deposits on on-time cancellations
+                            Refund the fee on on-time cancellations
                         </label>
                     </Field>
                     <Field label="Policy shown to customers" tip="policy_notes" full>
-                        <textarea value={form.policy_notes} onChange={(e) => set("policy_notes", e.target.value)} placeholder="e.g. Please arrive 5 minutes early. Deposits are non-refundable within 24 hours." />
+                        <textarea value={form.policy_notes} onChange={(e) => set("policy_notes", e.target.value)} placeholder="e.g. Please arrive 5 minutes early. The commitment fee is non-refundable within 24 hours." />
                     </Field>
                 </div>
 

@@ -23,6 +23,52 @@ export interface Payment {
     created_at: string;
 }
 
+export type MpesaMethod = "till" | "paybill" | "phone";
+
+/** Where customers pay the commitment fee (the business's own M-Pesa). */
+export interface MpesaDetails {
+    method: MpesaMethod;
+    method_label: string;
+    number: string;
+    account: string;
+    name: string;
+}
+
+/** An M-Pesa code a customer sent for a commitment fee, and the owner's check. */
+export interface Commitment {
+    id: number;
+    code: string;
+    amount: string;
+    status: "submitted" | "confirmed" | "rejected";
+    status_label: string;
+    submitted_at: string;
+    reviewed_at: string | null;
+    /** Owner only. */
+    channel?: string;
+    reviewed_via?: string;
+    note?: string;
+    message?: string;
+    amount_in_message?: string | null;
+}
+
+export interface CommitmentWithBooking extends Commitment {
+    booking: {
+        id: number;
+        status: BookingStatus;
+        start: string;
+        service_name: string;
+        staff_name: string | null;
+        customer_name: string;
+        customer_phone: string;
+    };
+}
+
+export interface CommitmentList {
+    timezone: string;
+    waiting: number;
+    results: CommitmentWithBooking[];
+}
+
 export interface Booking {
     id: number;
     business: number;
@@ -60,6 +106,8 @@ export interface Booking {
     is_late_cancellation: boolean;
     reschedule_count: number;
     payments: Payment[];
+    /** Latest M-Pesa code sent for the commitment fee, if any. */
+    commitment?: Commitment | null;
     manage_token: string;
     created_at: string;
     updated_at: string;
@@ -134,6 +182,12 @@ export interface BookingPolicy {
     cancellation_fee_percentage: string;
     deposit_required: boolean;
     deposit_percentage: string;
+    /** "all" services, or only "selected" ones (those with their own amount). */
+    deposit_scope: "all" | "selected";
+    mpesa_method: MpesaMethod;
+    mpesa_number: string;
+    mpesa_account: string;
+    mpesa_name: string;
     hold_minutes: number;
     refund_deposit_on_cancellation: boolean;
     policy_notes: string;
@@ -307,6 +361,8 @@ export interface PublicService {
     price: string;
     duration_minutes: number;
     deposit_amount: string | null;
+    /** What the customer pays by M-Pesa before the booking is set ("0.00" = nothing). Newer servers. */
+    commitment_fee?: string;
     /** False when nobody can do it yet (no team member, skill or working hours). */
     bookable?: boolean;
 }
@@ -347,6 +403,9 @@ export interface PublicBusiness {
         reschedule_window_hours: number;
         deposit_required: boolean;
         deposit_percentage: string;
+        deposit_scope?: "all" | "selected";
+        hold_minutes?: number;
+        mpesa?: MpesaDetails | null;
         cancellation_fee_percentage: string;
         late_arrival_grace_minutes: number;
         policy_notes: string;
@@ -376,6 +435,10 @@ export interface PublicBooking {
     hold_expires_at: string | null;
     reschedule_count: number;
     intake_notes: string;
+    /** Latest M-Pesa code sent for the commitment fee. */
+    commitment?: Commitment | null;
+    /** Where to pay, while the booking waits for its commitment fee. */
+    mpesa?: MpesaDetails | null;
     can_cancel?: boolean;
     can_reschedule?: boolean;
     can_confirm?: boolean;

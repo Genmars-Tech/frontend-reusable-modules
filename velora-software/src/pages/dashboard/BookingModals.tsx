@@ -20,6 +20,7 @@ import { formatDateTime, formatMoney, formatTime, getDefaultClock, todayIn, mess
 import type { Booking, BookingEvent, Customer, NotificationLog, Slot } from "../../types/bookings";
 import { Alert, Field, Modal, StatusBadge, Spinner } from "../../components/ui";
 import { useDashboard } from "./dashboard-context";
+import { MpesaCheckCard } from "./MpesaChecks";
 import SlotGroups from "../../components/SlotPicker";
 
 // ------------------------------------------------------------------
@@ -352,6 +353,10 @@ const ACTION_LABELS: Record<string, string> = {
     checked_in: "Checked in",
     payment_recorded: "Payment recorded",
     hold_expired: "Hold expired",
+    mpesa_code_sent: "M-Pesa code sent",
+    mpesa_code_reused: "Used M-Pesa code refused",
+    mpesa_paid: "M-Pesa checked: paid",
+    mpesa_not_received: "M-Pesa checked: not received",
     refund_due: "Refund due",
     notes_updated: "Notes updated",
 };
@@ -440,6 +445,29 @@ export function BookingDetailModal({
         >
             <Alert>{error}</Alert>
 
+            {booking.commitment && (
+                <div className="mpc-in-modal">
+                    <MpesaCheckCard
+                        businessId={booking.business}
+                        claim={booking.commitment}
+                        customer={booking.customer_name}
+                        detail={
+                            <span className="v-muted">
+                                {booking.commitment.status === "submitted"
+                                    ? "Check your M-Pesa messages for this code before you answer."
+                                    : `Checked${booking.commitment.reviewed_via ? ` on ${booking.commitment.reviewed_via}` : ""}`}
+                            </span>
+                        }
+                        onDecided={async () => {
+                            const updated = await getBooking(booking.id);
+                            setBooking(updated);
+                            onChanged(updated);
+                            await refreshSide();
+                        }}
+                    />
+                </div>
+            )}
+
             <dl className="v-detail-grid">
                 <div>
                     <dt>Status</dt>
@@ -484,10 +512,14 @@ export function BookingDetailModal({
                             <>
                                 <br />
                                 <span className="v-muted">
-                                    Deposit {formatMoney(booking.deposit_amount)}{" "}
-                                    {booking.deposit_paid ? "received" : "not received"}
+                                    Commitment fee {formatMoney(booking.deposit_amount)}{" "}
+                                    {booking.deposit_paid
+                                        ? "received"
+                                        : booking.commitment?.status === "submitted"
+                                          ? "to check"
+                                          : "not paid yet"}
                                     {booking.status === "held" && booking.hold_expires_at &&
-                                        ` · hold until ${formatTime(booking.hold_expires_at, timeZone)}`}
+                                        ` · code due by ${formatTime(booking.hold_expires_at, timeZone)}`}
                                 </span>
                             </>
                         )}
@@ -508,7 +540,7 @@ export function BookingDetailModal({
             </dl>
 
             <div className="v-action-bar">
-                {["pending", "held", "rescheduled"].includes(booking.status) && (
+                {["pending", "held", "rescheduled"].includes(booking.status) && booking.commitment?.status !== "submitted" && (
                     <button className="v-btn v-btn-small" disabled={busy} onClick={() => act("confirm")}>
                         <Check /> Confirm
                     </button>
