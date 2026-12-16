@@ -53,7 +53,8 @@
 }
 
 /* On the dark footer and dark bands the black segment would vanish: use white. */
-.velora-footer {
+.velora-footer,
+.final-cta {
     --ke-rule: linear-gradient(90deg, var(--ke-white) 0 33.4%, var(--ke-red) 33.4% 66.7%, var(--ke-green) 66.7% 100%);
 }
 
@@ -121,4 +122,40 @@
 .v-early-access::before {
     width: 36px;
     height: 3px;
+}
+
+/* ---------- Dot motif ----------
+   White dots in a V, like face paint on the brow (and the V of the Velora mark).
+   An original drawing; only on the dark green CTA band, faint. */
+
+:root {
+    --ke-dots: url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 fill=%22%23fff%22><circle cx=%2230.0%22 cy=%2218.0%22 r=%222.6%22/><circle cx=%22170.0%22 cy=%2218.0%22 r=%222.6%22/><circle cx=%2238.8%22 cy=%2227.0%22 r=%222.6%22/><circle cx=%22161.2%22 cy=%2227.0%22 r=%222.6%22/><circle cx=%2247.5%22 cy=%2236.0%22 r=%222.6%22/><circle cx=%22152.5%22 cy=%2236.0%22 r=%222.6%22/><circle cx=%2256.2%22 cy=%2245.0%22 r=%222.6%22/><circle cx=%22143.8%22 cy=%2245.0%22 r=%222.6%22/><circle cx=%2265.0%22 cy=%2254.0%22 r=%222.6%22/><circle cx=%22135.0%22 cy=%2254.0%22 r=%222.6%22/><circle cx=%2273.8%22 cy=%2263.0%22 r=%222.6%22/><circle cx=%22126.2%22 cy=%2263.0%22 r=%222.6%22/><circle cx=%2282.5%22 cy=%2272.0%22 r=%222.6%22/><circle cx=%22117.5%22 cy=%2272.0%22 r=%222.6%22/><circle cx=%2291.2%22 cy=%2281.0%22 r=%222.6%22/><circle cx=%22108.8%22 cy=%2281.0%22 r=%222.6%22/><circle cx=%22100.0%22 cy=%2290.0%22 r=%222.6%22/><circle cx=%22100.0%22 cy=%2222.0%22 r=%222.2%22/><circle cx=%22100.0%22 cy=%2234.0%22 r=%222.2%22/><circle cx=%22100.0%22 cy=%2246.0%22 r=%222.2%22/><circle cx=%2223.4%22 cy=%2288.2%22 r=%221.6%22/><circle cx=%2230.4%22 cy=%2293.5%22 r=%221.6%22/><circle cx=%2239.2%22 cy=%2298.3%22 r=%221.6%22/><circle cx=%2249.5%22 cy=%22102.4%22 r=%221.6%22/><circle cx=%2261.0%22 cy=%22105.6%22 r=%221.6%22/><circle cx=%2273.4%22 cy=%22108.0%22 r=%221.6%22/><circle cx=%2286.5%22 cy=%22109.5%22 r=%221.6%22/><circle cx=%22100.0%22 cy=%22110.0%22 r=%221.6%22/><circle cx=%22113.5%22 cy=%22109.5%22 r=%221.6%22/><circle cx=%22126.6%22 cy=%22108.0%22 r=%221.6%22/><circle cx=%22139.0%22 cy=%22105.6%22 r=%221.6%22/><circle cx=%22150.5%22 cy=%22102.4%22 r=%221.6%22/><circle cx=%22160.8%22 cy=%2298.3%22 r=%221.6%22/><circle cx=%22169.6%22 cy=%2293.5%22 r=%221.6%22/><circle cx=%22176.6%22 cy=%2288.2%22 r=%221.6%22/></svg>");
+}
+
+.final-cta::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 132px;
+    background: var(--ke-dots) center / contain no-repeat;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.final-cta {
+    overflow: hidden;
+}
+
+.final-cta::after {
+    right: 36px;
+    bottom: 28px;
+}
+
+@media (max-width: 720px) {
+    .final-cta::after {
+        right: -30px;
+        bottom: -10px;
+        width: 160px;
+        height: 96px;
+    }
 }
