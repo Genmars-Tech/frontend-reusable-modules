@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { AuthBackdrop } from "../components/TradePhotos";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -187,6 +188,7 @@ function Register() {
 
       {/* LEFT BRAND PANEL */}
       <section className="register-brand">
+        <AuthBackdrop name="barber-kinyozi" position="60% 50%" />
         <div className="register-brand-content">
 
           <Link to="/" className="register-logo" aria-label="Velora home">

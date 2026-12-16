@@ -72,7 +72,15 @@ function CategoryLanding({ slug }: { slug: CategorySlug }) {
                         </li>
                     </ul>
                 </div>
-                <img className="page-intro-photo" src={page.photo} alt="" width={1200} height={900} fetchPriority="high" />
+                <img
+                    className="page-intro-photo"
+                    src={page.photo}
+                    alt=""
+                    width={1200}
+                    height={900}
+                    fetchPriority="high"
+                    style={page.photoPosition ? { objectPosition: page.photoPosition } : undefined}
+                />
             </section>
 
             <section className="cat-why">

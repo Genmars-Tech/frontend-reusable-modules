@@ -11,19 +11,20 @@ import { PlanReminder } from "../components/PlanReminder";
 import { getLastBusiness } from "../lib/lastBusiness";
 import { artThemeFor, type ArtTheme } from "../lib/artTheme";
 import { Logo } from "../components/Brand";
+import { trade } from "../lib/photos";
 import "./BusinessSelection.css";
 
 /**
- * Cover photo for a business card, by business type. Pexels License photos,
- * credited in public/images/CREDITS.md. A business's own uploaded image is its
+ * Cover photo for a business card, by business type. Credited in
+ * public/images/CREDITS.md. A business's own uploaded image is its
  * logo, which sits in the round badge under the photo instead.
  */
 const COVERS: Record<ArtTheme, { src: string; position: string }> = {
-    salon: { src: "/images/workspace/cover-salon.webp", position: "50% 55%" },
-    beauty: { src: "/images/marketing/about-studio.webp", position: "50% 35%" },
-    spa: { src: "/images/marketing/solutions-spas.webp", position: "50% 55%" },
+    salon: { src: trade("salon-shop"), position: "50% 45%" },
+    beauty: { src: trade("salon-team"), position: "50% 35%" },
+    spa: { src: trade("massage"), position: "50% 55%" },
     clinic: { src: "/images/marketing/solutions-clinics.webp", position: "50% 30%" },
-    barber: { src: "/images/marketing/solutions-barbershops.webp", position: "50% 45%" },
+    barber: { src: trade("barber-kinyozi"), position: "75% 45%" },
     general: { src: "/images/marketing/features-reminders-insights.webp", position: "50% 30%" },
 };
 

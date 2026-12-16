@@ -38,7 +38,7 @@ export function BookingShell({
     cta?: { label: string; to?: string; onClick?: () => void };
     children: ReactNode;
 }) {
-    const hero = heroPhotoFor(artThemeFor(business.category));
+    const hero = heroPhotoFor(artThemeFor(business.category), business.type);
     const { contact } = contactLinks(business);
     const ctaInner = cta && <>{cta.label} <ArrowRight size={16} /></>;
 

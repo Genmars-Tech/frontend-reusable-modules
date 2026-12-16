@@ -6,6 +6,7 @@ import { PHOTOS } from "../../lib/photos";
 import { LeafSpray } from "../../components/Decor";
 import { BrushStroke, Lotus, Razor, SpaProps } from "./art";
 import { FinalCta } from "./parts";
+import { HeroPhotoCard, TradeGallery } from "../../components/TradePhotos";
 import { HOME_FAQ, SEO_BRAND } from "../../lib/seo";
 
 const EXPLORE = [
@@ -80,6 +81,8 @@ function Home() {
           </figure>
           {PHOTOS.heroProps ? (
             <img className="hero2-props" src={PHOTOS.heroProps} alt="" />
+          ) : PHOTOS.heroCard ? (
+            <HeroPhotoCard name={PHOTOS.heroCard} position="35% 40%" />
           ) : (
             <SpaProps />
           )}
@@ -103,6 +106,9 @@ function Home() {
           Learn more <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </section>
+
+      {/* TRADES: real photos, each a link to its category page */}
+      <TradeGallery />
 
       {/* EXPLORE: each part of the site has its own page */}
       <section className="features-section explore-section">

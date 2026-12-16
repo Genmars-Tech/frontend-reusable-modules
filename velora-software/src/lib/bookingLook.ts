@@ -14,11 +14,12 @@ import {
 } from "lucide-react";
 
 import type { ArtTheme } from "./artTheme";
+import { trade, type TradePhoto } from "./photos";
 
 /**
- * Hero photo on the public booking page, by business type. All are Pexels
- * License photos, credited in public/images/CREDITS.md. Salons and beauty
- * professionals share the calm spa photo, as in the design mockup.
+ * Hero photo on the public booking page, by business type. Credited in
+ * public/images/CREDITS.md. The calm spa photo is the fallback for beauty
+ * professionals, as in the design mockup.
  */
 const photo = (name: string, position: string) => ({
     src: `/images/booking/hero-${name}.webp`,
@@ -27,12 +28,15 @@ const photo = (name: string, position: string) => ({
     position,
 });
 
+/** A trade photo: portrait already, so the phone gets the same file. */
+const tradeHero = (name: TradePhoto, position: string) => ({ src: trade(name), phone: trade(name), position });
+
 const HERO: Record<ArtTheme, { src: string; phone: string; position: string }> = {
-    spa: photo("spa", "60% 40%"),
-    salon: photo("spa", "60% 40%"),
+    spa: tradeHero("massage", "50% 60%"),
+    salon: tradeHero("salon-shop", "50% 40%"),
     beauty: photo("spa", "60% 40%"),
     clinic: photo("clinic", "50% 40%"),
-    barber: photo("barber", "70% 40%"),
+    barber: tradeHero("barber-classic", "50% 55%"),
     // Trades beyond beauty: someone booking on their phone, which fits any of them.
     general: {
         src: "/images/marketing/features-online-booking.webp",
@@ -41,8 +45,19 @@ const HERO: Record<ArtTheme, { src: string; phone: string; position: string }> =
     },
 };
 
-export function heroPhotoFor(theme: ArtTheme) {
-    return HERO[theme];
+/** Closer matches for the trade the owner picked at sign-up (businessTypes.ts ids). */
+const HERO_BY_TYPE: Record<string, { src: string; phone: string; position: string }> = {
+    barber: HERO.barber,
+    salon: HERO.salon,
+    braids: tradeHero("braids-cornrows", "50% 65%"),
+    makeup: tradeHero("salon-team", "50% 35%"),
+    spa: HERO.spa,
+    massage: HERO.spa,
+    tattoo: tradeHero("tattoo-studio", "50% 45%"),
+};
+
+export function heroPhotoFor(theme: ArtTheme, type?: string | null) {
+    return (type && HERO_BY_TYPE[type]) || HERO[theme];
 }
 
 export type ServiceTone = "sage" | "blush" | "gold";
@@ -73,6 +88,8 @@ export interface ShellBusiness {
     slug: string;
     logo?: string | null;
     category?: string | null;
+    /** The trade picked at sign-up ("tattoo", "braids" ...), for a closer hero photo. */
+    type?: string | null;
     whatsappNumber?: string;
     email?: string;
 }

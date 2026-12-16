@@ -1,5 +1,6 @@
 
 import { Logo } from "../components/Brand";
+import { AuthBackdrop } from "../components/TradePhotos";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -126,6 +127,7 @@ function Login() {
 
       {/* BRAND PANEL */}
       <section className="login-brand">
+        <AuthBackdrop name="salon-shop" position="50% 40%" />
         <div className="login-brand-content">
 
           <Link to="/" className="login-logo" aria-label="Velora home">
