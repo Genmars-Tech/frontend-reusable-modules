@@ -35,6 +35,7 @@ import { Alert, Field, PageLoading, StatusBadge } from "../../components/ui";
 import { BookingFooter, BookingShell } from "../../components/BookingShell";
 import { contactLinks, serviceLook } from "../../lib/bookingLook";
 import { LostArt } from "../../components/Illustrations";
+import MpesaPay from "../../components/MpesaPay";
 import StatusPage from "../../components/StatusPage";
 import { usePageMeta } from "../../lib/usePageMeta";
 import "../../styles/dashboard.css";
@@ -156,14 +157,21 @@ function ManageBooking() {
     const { whatsapp } = contactLinks(shell);
     const look = serviceLook(booking.service_name);
     const ServiceIcon = look.icon;
+    const when = `${new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date(booking.start))} at ${formatTime(booking.start, tz, clock)}`;
     const headline =
-        booking.status === "cancelled"
-            ? "This booking is cancelled"
-            : booking.status === "completed"
-              ? "Thanks for visiting"
-              : booking.status === "no_show"
-                ? "This booking was missed"
-                : `See you on ${new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date(booking.start))} at ${formatTime(booking.start, tz, clock)}`;
+        booking.status === "cancelled" && booking.commitment?.status === "rejected"
+            ? "This booking was not set"
+            : booking.status === "held" && booking.commitment?.status === "submitted"
+              ? "Your payment is being checked"
+              : booking.status === "held"
+                ? "Pay the commitment fee to confirm"
+                : booking.status === "cancelled"
+                  ? "This booking is cancelled"
+                  : booking.status === "completed"
+                    ? "Thanks for visiting"
+                    : booking.status === "no_show"
+                      ? "This booking was missed"
+                      : `See you on ${when}`;
 
     return (
         <BookingShell
@@ -187,12 +195,8 @@ function ManageBooking() {
                         <Alert>{error}</Alert>
                         <Alert kind="success">{message}</Alert>
 
-                        {booking.status === "held" && (
-                            <Alert kind="info">
-                                Your slot is on hold until{" "}
-                                {booking.hold_expires_at ? formatTime(booking.hold_expires_at, tz, clock) : "the deposit arrives"}. Pay the deposit of{" "}
-                                {formatMoney(booking.deposit_amount)} to confirm it.
-                            </Alert>
+                        {mode === "view" && (booking.status === "held" || booking.commitment) && (
+                            <MpesaPay booking={booking} onUpdated={setBooking} timeZone={tz} clock={clock} compact />
                         )}
                         {Number(booking.cancellation_fee) > 0 && (
                             <Alert kind="info">A fee of {formatMoney(booking.cancellation_fee)} applies to this booking.</Alert>
@@ -386,7 +390,7 @@ function ManageBooking() {
                                     {formatMoney(booking.price)}
                                     {Number(booking.deposit_amount) > 0 && (
                                         <small>
-                                            Deposit {formatMoney(booking.deposit_amount)} {booking.deposit_paid ? "paid" : "due"} · balance {formatMoney(booking.balance_due)}
+                                            Commitment fee {formatMoney(booking.deposit_amount)} {booking.deposit_paid ? "paid" : "due"} · balance {formatMoney(booking.balance_due)}
                                         </small>
                                     )}
                                 </dd>

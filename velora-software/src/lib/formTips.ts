@@ -167,8 +167,8 @@ export const TIPS: Record<string, TipSet> = {
                 fields: ["duration_minutes", "buffer_before_minutes", "buffer_after_minutes"],
             },
             {
-                title: "Deposits for long or costly services",
-                text: "A deposit keeps big appointments from turning into no-shows.",
+                title: "Commitment fees for long or costly services",
+                text: "A commitment fee by M-Pesa keeps big appointments from turning into no-shows.",
                 fields: ["price", "deposit_amount"],
             },
             {
@@ -217,9 +217,9 @@ export const TIPS: Record<string, TipSet> = {
                 fields: ["min_notice_minutes", "slot_interval_minutes", "max_advance_days", "late_arrival_grace_minutes"],
             },
             {
-                title: "Deposits cut no-shows",
-                text: "Even 20 to 30% is enough for most salons. Unpaid bookings are released after the hold time.",
-                fields: ["deposit_required", "deposit_percentage", "hold_minutes", "refund_deposit", "cancellation_fee_percentage"],
+                title: "A commitment fee cuts no-shows",
+                text: "Even 20 to 30% is enough for most salons. It goes straight to your M-Pesa; check the code in your M-Pesa messages before tapping Paid.",
+                fields: ["deposit_required", "deposit_scope", "deposit_percentage", "mpesa_method", "mpesa_number", "mpesa_account", "mpesa_name", "hold_minutes", "refund_deposit", "cancellation_fee_percentage"],
             },
             {
                 title: "Two reminders work best",

@@ -15,6 +15,7 @@ import {
     MessageSquareWarning,
     Send,
     Users,
+    Smartphone,
 } from "lucide-react";
 import { useAuth } from "../../context/auth-context";
 import { Logo } from "../../components/Brand";
@@ -36,6 +37,7 @@ const NAV = [
     { to: "activity", label: "Activity log", icon: Activity },
     { to: "messages", label: "Messages", icon: Send },
     { to: "payments", label: "Payments", icon: CreditCard },
+    { to: "commitment-fees", label: "Commitment fees", icon: Smartphone },
     { section: "Manage" },
     { to: "businesses", label: "Businesses", icon: Building2 },
     { to: "users", label: "Owners & team", icon: Users },

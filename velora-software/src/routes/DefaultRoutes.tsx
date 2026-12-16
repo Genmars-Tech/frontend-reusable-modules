@@ -61,6 +61,7 @@ const AdminBusinessDetail = lazy(() => import("../pages/admin/AdminBusinesses").
 const AdminUsers = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({ default: m.AdminUsers })))
 const AdminUserDetail = lazy(() => import("../pages/admin/AdminUsers").then((m) => ({ default: m.AdminUserDetail })))
 const AdminPayments = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminPayments })))
+const AdminCommitmentFees = lazy(() => import("../pages/admin/AdminCommitmentFees"))
 const AdminMessages = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminMessages })))
 const AdminBrand = lazy(() => import("../pages/admin/AdminBrand"))
 const AdminEarlyAccess = lazy(() => import("../pages/admin/AdminPlatform").then((m) => ({ default: m.AdminEarlyAccess })))
@@ -126,6 +127,7 @@ function DefaultRoutes() {
           <Route path="activity" element={<AdminActivity />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="payments" element={<AdminPayments />} />
+          <Route path="commitment-fees" element={<AdminCommitmentFees />} />
           <Route path="businesses" element={<AdminBusinesses />} />
           <Route path="businesses/:businessId" element={<AdminBusinessDetail />} />
           <Route path="users" element={<AdminUsers />} />
