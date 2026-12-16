@@ -1,0 +1,124 @@
+/* ------------------------------------------------------------------
+   Kenyan accents on the green theme.
+   The flag's black, red and white sit beside Velora's green as small,
+   deliberate details: the hairline before an eyebrow becomes a tiny
+   flag, the footer gets a flag edge and a Maasai shield maker's mark.
+   Nothing else changes. Success states stay green. Loads last.
+   ------------------------------------------------------------------ */
+
+:root {
+    --ke-black: #141414;
+    --ke-red: #b8232f;
+    --ke-white: #ffffff;
+    --ke-green: #1a6533;
+    /* Tiny horizontal flag for 2px rules: black, red, green. */
+    --ke-rule: linear-gradient(90deg, var(--ke-black) 0 33.4%, var(--ke-red) 33.4% 66.7%, var(--ke-green) 66.7% 100%);
+    /* The full flag as a band, top to bottom, with its white fimbriations. */
+    --ke-band: linear-gradient(
+        180deg,
+        var(--ke-black) 0 30%,
+        var(--ke-white) 30% 36%,
+        var(--ke-red) 36% 64%,
+        var(--ke-white) 64% 70%,
+        var(--ke-green) 70% 100%
+    );
+}
+
+/* ---------- Eyebrow hairlines become a small flag ---------- */
+
+.hero2-tag::before,
+.section-eyebrow::before,
+.final-cta > span::before,
+.final-cta > span::after,
+.section-heading .section-eyebrow::after,
+.login-eyebrow::before,
+.form-eyebrow::before,
+.adm-eyebrow::before,
+.v-tips-eyebrow::before,
+.bsx-eyebrow::before,
+.bsx-eyebrow::after,
+.v-early-access::before,
+.bkx-work-eyebrow::before {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ke-rule);
+    opacity: 1;
+}
+
+/* Rules on the right of a centred label read the other way, green first. */
+.final-cta > span::after,
+.section-heading .section-eyebrow::after,
+.bsx-eyebrow::after {
+    background: linear-gradient(90deg, var(--ke-green) 0 33.3%, var(--ke-red) 33.3% 66.6%, var(--ke-black) 66.6% 100%);
+}
+
+/* On the dark footer and dark bands the black segment would vanish: use white. */
+.velora-footer {
+    --ke-rule: linear-gradient(90deg, var(--ke-white) 0 33.4%, var(--ke-red) 33.4% 66.7%, var(--ke-green) 66.7% 100%);
+}
+
+/* ---------- Footer: flag edge + maker's mark ---------- */
+
+.ke-flag-edge {
+    position: relative;
+}
+
+.ke-flag-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--ke-band);
+}
+
+.velora-footer > p.ke-made {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: none;
+    margin: 0 auto 14px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ke-made .ke-shield {
+    width: 14px;
+    height: 19px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.ke-shield {
+    flex: none;
+}
+
+/* ---------- Variant B: a bolder flag ---------- */
+
+/* The wordmark's full stop in flag red. */
+.velora-logo span,
+.v-sidebar-logo span {
+    color: var(--ke-red) !important;
+}
+
+/* A thin flag band along the very top of the site header and the workspace sidebar. */
+.velora-header::before,
+.v-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--ke-band);
+    z-index: 2;
+}
+
+/* Wider eyebrow flags so the three colours read at a glance. */
+.hero2-tag::before,
+.section-eyebrow::before,
+.login-eyebrow::before,
+.form-eyebrow::before,
+.v-early-access::before {
+    width: 36px;
+    height: 3px;
+}

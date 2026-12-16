@@ -68,7 +68,7 @@ function Foliage({ className, flip = false }: { className: string; flip?: boolea
         [-84, 60, 200, 70, 1], [-62, 70, 230, 82, 0], [-40, 50, 220, 78, 2], [-18, 40, 190, 68, 0],
         [-100, 30, 160, 58, 3], [-72, 20, 170, 62, 2], [-50, 10, 150, 56, 3], [4, 20, 160, 58, 1],
     ];
-    const tones = [["#4c6a52", "#6f8d72"], ["#5d7a60", "#8aa486"], ["#3e5948", "#5f7d63"], ["#6c8a6e", "#9bb397"]];
+    const tones = [["#20793e", "#3a9a5a"], ["#2c884b", "#62c884"], ["#1a6533", "#2d8c4d"], ["#389757", "#78d296"]];
     const id = flip ? "bsx-leaf-r" : "bsx-leaf-l";
     return (
         <svg className={className} viewBox="0 0 400 400" aria-hidden="true" focusable="false" style={flip ? { transform: "scaleX(-1)" } : undefined}>

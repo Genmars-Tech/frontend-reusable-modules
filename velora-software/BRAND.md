@@ -8,7 +8,7 @@ The brand builds on the cream and green look the app already had. Improve it, do
 - **Mark**: two leaves opening into a "V" around a single bud, on a deep green tile. A business in
   bloom, and a person being looked after. Source: `public/favicon.svg` and `<LogoMark />` in
   `src/components/Brand.tsx` (keep the two in sync).
-- **Wordmark**: `velora.` in Playfair Display Bold, lowercase, with the full stop in sage.
+- **Wordmark**: `velora.` in Playfair Display Bold, lowercase, with the full stop in Kenyan flag red (`#b8232f`) on light backgrounds.
 - Use `<Logo />` (mark + wordmark) inside the page's logo link. Use the mark alone where space is tight
   (favicon, app icon, loading screen, "Powered by").
 - On dark green backgrounds the tile gets a faint light edge (see `src/styles/brand.css`).
@@ -19,12 +19,26 @@ The brand builds on the cream and green look the app already had. Improve it, do
 | Role | Hex |
 | --- | --- |
 | Cream (page background) | `#f8f7f2` |
-| Ink (headings, text) | `#202b26` |
-| Deep green (mark, buttons, CTA band) | `#3e5948` / `#354c3d` |
-| Sage (accents, italics) | `#627c69` |
-| Light sage (mark leaf, accents on dark) | `#a8bea9` |
-| Mist (soft fills) | `#edf2ec` |
+| Ink (headings, text) | `#17281d` |
+| Kenyan green (mark, buttons, CTA band) | `#1a6533` / `#17562c` |
+| Mid green (accents, italics) | `#32884f` |
+| Light green (mark leaf, accents on dark) | `#9bcbab` |
+| Mist (soft fills) | `#eaf4ed` |
 | Sand (warm accent in illustrations) | `#efe6d6` |
+| Flag black / red / white (accents only) | `#141414` / `#b8232f` / `#ffffff` |
+
+### Kenyan accents
+
+The green is the green of the Kenyan flag; black, red and white stay small and deliberate
+(`src/styles/kenya.css`):
+
+- The hairline before an eyebrow label is a tiny flag (black, red, green; white instead of black on dark).
+- A thin flag band runs along the top of the site header and the workspace sidebar, and the footer.
+- The wordmark's full stop is flag red.
+- `<KenyaShield />` (Maasai shield and spears, `src/components/Brand.tsx`) is a maker's mark only:
+  "Made in Nairobi, Kenya" in the footer. Don't scatter it on cards.
+- No beadwork patterns, no red buttons. Success and "Confirmed" states stay green; red is never a status
+  colour beside the error red.
 
 ## Type
 

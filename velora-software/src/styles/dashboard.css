@@ -5,16 +5,16 @@
     --v-bg: #f8f7f2;
     --v-surface: #ffffff;
     --v-surface-soft: #fdfdfa;
-    --v-ink: #26332c;
-    --v-ink-soft: #35443a;
+    --v-ink: #1b2f22;
+    --v-ink-soft: #1c492b;
     --v-muted: #89918a;
     --v-border: #e9e9e1;
     --v-border-soft: #eeeee8;
-    --v-sage: #55745e;
-    --v-sage-soft: #edf2ec;
-    --v-sage-line: #bdcdbf;
-    --v-primary: #354b37;
-    --v-primary-hover: #2a3d2c;
+    --v-sage: #258445;
+    --v-sage-soft: #eaf4ed;
+    --v-sage-line: #b4d6bf;
+    --v-primary: #17542c;
+    --v-primary-hover: #1d3927;
     --v-danger: #b24a3b;
     --v-danger-soft: #fbecea;
     --v-amber: #a26b12;
@@ -80,7 +80,7 @@
 }
 
 .v-sidebar-logo span {
-    color: #627c69;
+    color: #32884f;
 }
 
 .v-business-switch {
@@ -390,7 +390,7 @@
     border: 1px solid #e5e5dd;
     border-radius: 8px;
     background: #fff;
-    color: #292e28;
+    color: #1e2a22;
     font: inherit;
     font-size: 13px;
     outline: none;
@@ -401,8 +401,8 @@
 .v-field select:focus,
 .v-field textarea:focus,
 .v-input:focus {
-    border-color: #82977b;
-    box-shadow: 0 0 0 3px rgba(130, 151, 123, 0.12);
+    border-color: #55bd78;
+    box-shadow: 0 0 0 3px rgba(85, 189, 120, 0.12);
 }
 
 .v-field textarea {
@@ -495,9 +495,9 @@
 }
 
 .v-alert-success {
-    border: 1px solid #cfe0d0;
-    background: #f1f7f0;
-    color: #2f5536;
+    border: 1px solid #c7e8d2;
+    background: #eef9f2;
+    color: #086728;
 }
 
 .v-alert-info {
@@ -529,7 +529,7 @@
 .v-status-notified { background: #f3ecf8; color: #6b4a86; }
 .v-status-rescheduled { background: var(--v-blue-soft); color: var(--v-blue); }
 .v-status-completed,
-.v-status-booked { background: #e6efe8; color: #2f5536; }
+.v-status-booked { background: #e3f2e8; color: #086728; }
 .v-status-cancelled,
 .v-status-skipped,
 .v-status-removed { background: #f1f1ee; color: #7c847d; }
@@ -657,7 +657,7 @@
     margin-left: 8px;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #26332c;
+    background: #1b2f22;
     color: #f8f7f2;
     font-size: 10.5px;
     font-weight: 600;
@@ -670,7 +670,7 @@
     min-width: 20px;
     padding: 1px 7px;
     border-radius: 999px;
-    background: #26332c;
+    background: #1b2f22;
     color: #f8f7f2;
     font-size: 11px;
     font-weight: 600;
@@ -738,7 +738,7 @@
     align-items: flex-start;
     justify-content: center;
     padding: clamp(12px, 5vh, 56px) 16px;
-    background: rgba(32, 43, 38, 0.38);
+    background: rgba(23, 40, 29, 0.38);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -750,7 +750,7 @@
     margin-block: auto;
     border-radius: 18px;
     background: var(--v-surface);
-    box-shadow: 0 24px 60px rgba(32, 43, 38, 0.18);
+    box-shadow: 0 24px 60px rgba(23, 40, 29, 0.18);
     font-family: "DM Sans", sans-serif;
     color: var(--v-ink);
 }
@@ -963,7 +963,7 @@
 .v-cal-event.v-status-pending { border-left-color: var(--v-amber); }
 .v-cal-event.v-status-held { border-left-color: #6b4a86; }
 .v-cal-event.v-status-rescheduled { border-left-color: var(--v-blue); }
-.v-cal-event.v-status-completed { border-left-color: #2f5536; }
+.v-cal-event.v-status-completed { border-left-color: #086728; }
 .v-cal-event.v-status-cancelled { opacity: 0.55; border-left-color: #a5aba4; }
 .v-cal-event.v-status-no_show { border-left-color: var(--v-danger); }
 
@@ -1045,7 +1045,7 @@
 .v-bar-fill {
     height: 100%;
     border-radius: 10px;
-    background: #7f9a85;
+    background: #5bbe7c;
 }
 
 .v-columns {
@@ -1060,7 +1060,7 @@
     flex: 1;
     min-width: 3px;
     border-radius: 4px 4px 0 0;
-    background: #9db3a2;
+    background: #83cd9c;
 }
 
 .v-column:hover {
@@ -1126,8 +1126,8 @@
 }
 
 .v-slug-input:focus-within {
-    border-color: #82977b;
-    box-shadow: 0 0 0 3px rgba(130, 151, 123, 0.12);
+    border-color: #55bd78;
+    box-shadow: 0 0 0 3px rgba(85, 189, 120, 0.12);
 }
 
 .v-slug-input span {
@@ -1190,7 +1190,7 @@
         display: block;
         padding: 0;
         border: none;
-        background: rgba(38, 51, 44, 0.28);
+        background: rgba(27, 47, 34, 0.28);
         cursor: pointer;
         animation: v-fade-in 0.15s ease;
     }
@@ -1316,7 +1316,7 @@
     border: 1px solid #dfe3d6;
     border-radius: 16px;
     background: #eef1e7;
-    color: #26332c;
+    color: #1b2f22;
     font-family: "Playfair Display", serif;
     font-size: 26px;
     overflow: hidden;
@@ -1334,7 +1334,7 @@
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    color: var(--v-ink, #26332c);
+    color: var(--v-ink, #1b2f22);
 }
 .v-slot-group-title small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--v-ink-soft, #6b746e); }
 .v-slot-group.is-morning .v-slot-group-title svg { color: #c98a2b; }
@@ -1360,4 +1360,4 @@
     font-weight: 600;
     cursor: pointer;
 }
-.v-clock-toggle button.active { background: var(--v-primary, #26332c); color: #fff; }
+.v-clock-toggle button.active { background: var(--v-primary, #1b2f22); color: #fff; }

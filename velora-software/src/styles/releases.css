@@ -122,7 +122,7 @@
     max-width: 800px;
     margin: 0 auto;
     padding: 80px 7% 110px;
-    color: #4d5a52;
+    color: #2d5f3e;
     font-size: 14.5px;
     line-height: 1.75;
 }
@@ -131,7 +131,7 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(36px, 4.4vw, 52px);
     font-weight: 500;
-    color: var(--velora-dark, #202b26);
+    color: var(--velora-dark, #17281d);
     margin: 18px 0 12px;
 }
 
@@ -148,11 +148,11 @@
     border-radius: 18px;
     background: #fffefb;
     border: 1px solid #ebe8de;
-    box-shadow: 0 1px 2px rgba(31, 43, 36, 0.03), 0 8px 24px rgba(31, 43, 36, 0.04);
+    box-shadow: 0 1px 2px rgba(22, 40, 28, 0.03), 0 8px 24px rgba(22, 40, 28, 0.04);
 }
 
 .release-card.is-major {
-    border-color: #c4d2c2;
+    border-color: #b9dbc4;
 }
 
 .release-meta {
@@ -167,7 +167,7 @@
 }
 
 .release-version {
-    color: #3e5948;
+    color: #1a6533;
     font-weight: 600;
 }
 
@@ -180,13 +180,13 @@
     font-family: 'Playfair Display', serif;
     font-size: 24px;
     font-weight: 600;
-    color: #1f2b24;
+    color: #16281c;
     margin: 10px 0 6px;
 }
 
 .release-summary {
     margin: 0 0 12px;
-    color: #33413a;
+    color: #1c462a;
 }
 
 .release-card ul {
@@ -199,7 +199,7 @@
 }
 
 .release-card ul strong {
-    color: #1f2b24;
+    color: #16281c;
     font-weight: 600;
 }
 
@@ -210,7 +210,7 @@
 }
 
 .releases-page a {
-    color: #3e5948;
+    color: #1a6533;
     text-decoration: underline;
 }
 
@@ -398,7 +398,7 @@
         margin: 0 -18px -22px;
         padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
         background: var(--v-surface);
-        box-shadow: 0 -10px 18px -14px rgba(32, 43, 38, 0.25);
+        box-shadow: 0 -10px 18px -14px rgba(23, 40, 29, 0.25);
     }
 
     .welcome-actions .v-btn {

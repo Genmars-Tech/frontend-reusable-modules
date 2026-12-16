@@ -34,12 +34,12 @@ export const LOGOS: Asset[] = [
 
 export const COLOURS = [
     { name: "Cream", hex: "#f8f7f2", role: "Page background", light: true },
-    { name: "Ink", hex: "#202b26", role: "Headings and text" },
-    { name: "Deep green", hex: "#3e5948", role: "Mark, buttons, CTA band" },
-    { name: "Deep green, dark", hex: "#354c3d", role: "Button hover, dark bands" },
-    { name: "Sage", hex: "#627c69", role: "Accents, italic headline half" },
-    { name: "Light sage", hex: "#a8bea9", role: "Mark leaf, accents on dark", light: true },
-    { name: "Mist", hex: "#edf2ec", role: "Soft fills", light: true },
+    { name: "Ink", hex: "#17281d", role: "Headings and text" },
+    { name: "Deep green", hex: "#1a6533", role: "Mark, buttons, CTA band" },
+    { name: "Deep green, dark", hex: "#17562c", role: "Button hover, dark bands" },
+    { name: "Sage", hex: "#32884f", role: "Accents, italic headline half" },
+    { name: "Light sage", hex: "#9bcbab", role: "Mark leaf, accents on dark", light: true },
+    { name: "Mist", hex: "#eaf4ed", role: "Soft fills", light: true },
     { name: "Sand", hex: "#efe6d6", role: "Warm accent in illustrations", light: true },
 ];
 

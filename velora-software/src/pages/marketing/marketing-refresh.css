@@ -4,12 +4,12 @@
 
 :root {
   --velora-bg: #f7f4ee;
-  --velora-dark: #1d2822;
-  --velora-green: #4f7058;
-  --velora-green-dark: #3e5948;
+  --velora-dark: #15251a;
+  --velora-green: #208140;
+  --velora-green-dark: #1a6533;
   --velora-border: #e9e4d8;
   --velora-card: #fffefb;
-  --velora-shadow: 0 1px 2px rgba(29, 40, 34, .03), 0 14px 34px rgba(29, 40, 34, .06);
+  --velora-shadow: 0 1px 2px rgba(21, 37, 26, .03), 0 14px 34px rgba(21, 37, 26, .06);
 }
 
 .velora-home {
@@ -38,7 +38,7 @@
 
 .nav-links a,
 .nav-dropdown-toggle {
-  color: #26332c;
+  color: #1b2f22;
   font-size: 15.5px;
   font-weight: 500;
 }
@@ -90,7 +90,7 @@
   border: 1px solid var(--velora-border);
   border-radius: 20px;
   background: var(--velora-card);
-  box-shadow: 0 24px 60px rgba(29, 40, 34, .14);
+  box-shadow: 0 24px 60px rgba(21, 37, 26, .14);
   transform: translateX(-50%);
   animation: velora-fade-in .15s ease;
 }
@@ -186,7 +186,7 @@
 }
 
 .login-link {
-  color: #26332c;
+  color: #1b2f22;
   font-size: 15.5px;
   font-weight: 500;
 }
@@ -254,14 +254,14 @@
   bottom: -.3em;
   width: 62%;
   height: .32em;
-  color: #8fa88f;
+  color: #70c78d;
   opacity: .9;
 }
 
 .hero2-description {
   max-width: 600px;
   margin: 34px 0 30px;
-  color: #3d4a42;
+  color: #234e31;
   font-size: clamp(16px, 1.2vw, 19px);
   line-height: 1.6;
 }
@@ -283,12 +283,12 @@
   color: #fff;
   font-size: 17px;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(62, 89, 72, .22);
+  box-shadow: 0 10px 24px rgba(26, 101, 51, .22);
   transition: background-color .2s, transform .2s;
 }
 
 .hero2-primary:hover {
-  background: #2f463a;
+  background: #135027;
   transform: translateY(-2px);
 }
 
@@ -297,7 +297,7 @@
   align-items: center;
   gap: 14px;
   padding-bottom: 6px;
-  border-bottom: 1.5px solid #b9bdb2;
+  border-bottom: 1.5px solid #a9c6b3;
   color: var(--velora-dark);
   font-size: 17px;
   font-weight: 600;
@@ -331,7 +331,7 @@
   gap: 10px;
   padding: 0 20px;
   border-left: 1px solid #d8d4c8;
-  color: #3d4a42;
+  color: #234e31;
   font-size: 15px;
 }
 
@@ -361,7 +361,7 @@
   width: 46%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #cfd9c4 0%, #dbe2d0 60%, rgba(219, 226, 208, 0) 72%);
+  background: radial-gradient(circle at 50% 40%, #bae3c8 0%, #cbe7d4 60%, rgba(203, 231, 212, 0) 72%);
 }
 
 .hero2-leaves {
@@ -370,7 +370,7 @@
   right: 0;
   z-index: 0;
   width: 150px;
-  color: #6f8c75;
+  color: #3b985a;
   opacity: .75;
   transform: scaleX(-1);
 }
@@ -383,9 +383,9 @@
   border-radius: 26px;
   background: linear-gradient(145deg, #ffffff, #f2efe8);
   box-shadow:
-    0 0 0 1px rgba(29, 40, 34, .06),
-    0 40px 80px rgba(29, 40, 34, .14),
-    0 12px 24px rgba(29, 40, 34, .08);
+    0 0 0 1px rgba(21, 37, 26, .06),
+    0 40px 80px rgba(21, 37, 26, .14),
+    0 12px 24px rgba(21, 37, 26, .08);
   transform: perspective(2200px) rotateY(-7deg) rotateX(2deg);
   transform-origin: left center;
 }
@@ -523,7 +523,7 @@
 }
 
 .final-cta > span {
-  color: #bdcbbb;
+  color: #b1d5bd;
 }
 
 .page-intro h1,
@@ -802,7 +802,7 @@
 
 .home-faq-list dd {
   margin: 0;
-  color: #4f5a53;
+  color: #305e3f;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -858,7 +858,7 @@
 
 .velora-socials a:hover,
 .velora-socials a:focus-visible {
-  border-color: #cfd8cb;
+  border-color: #c3e0cd;
   transform: translateY(-1px);
 }
 
@@ -903,7 +903,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #c2c9c1;
+  color: #bad0c1;
 }
 
 .velora-footer-socials a:hover,
