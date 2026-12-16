@@ -52,3 +52,31 @@ photo series. Check the linked page if you need the exact credit.
 | `categories/lashes.webp` | 1200×900 | [7755531](https://www.pexels.com/photo/7755531/) | See linked page |
 | `categories/braids.webp` | 1200×900 | [28383173](https://www.pexels.com/photo/28383173/) | Adenir Figueiredo Carvalho |
 | `categories/tattoo.webp` | 1200×900 | [6593479](https://www.pexels.com/photo/6593479/) | See linked page |
+
+## Trade photos (`trades/`)
+
+Photos of Kenyan and African beauty trades, supplied by Velora's owner on
+2026-12-14 for use across the site. Before reusing one somewhere new (ads,
+printed material), check with the owner that its licence covers that use.
+Each is saved twice: `<name>.webp` (portrait, longest side up to 1280px, WebP
+quality 78, metadata stripped) and `<name>-sm.webp` (480×480 square crop).
+`src/lib/photos.ts` lists them (`TRADE_PHOTOS`) and maps them to pages.
+
+| File | Shows | Used on |
+| --- | --- | --- |
+| `trades/salon-shop` | Clients reading magazines while stylists work, busy salon | /salon, Solutions, home gallery, booking hero (salons), login backdrop, business cover |
+| `trades/salon-team` | Makeup artist and stylists getting a client ready | /makeup, Features (team), home gallery, booking hero (makeup), business cover |
+| `trades/salon-local` | Neighbourhood salon interior | Features (client records), dashboard promo card |
+| `trades/barber-kinyozi` | Hand-painted kinyozi, barber at work | /barber, Solutions, home gallery, haircut thumbnail, register backdrop, business cover |
+| `trades/barber-classic` | Black-and-white barber, high-top cut | Booking hero (barbers), barbering thumbnail |
+| `trades/braids-cornrows` | Close-up of cornrows being braided | /braids, home gallery, booking hero (braids), braids thumbnail |
+| `trades/locs-retwist` | Loctician retwisting locs | /pro, home hero card, locs thumbnail |
+| `trades/tattoo-studio` | Tattoo artist under a lamp | /tattoo, Solutions (independents), home gallery, booking hero (tattoo) |
+| `trades/tattoo-session` | Tattoo session close-up | Tattoo thumbnail |
+| `trades/piercing` | Lip piercing | Piercing thumbnail |
+| `trades/piercing-tools` | Gloved hands with piercing clamps (B&W) | Spare |
+| `trades/massage` | Leg massage in a treatment room | /spa, Solutions, home gallery, booking hero (spa, massage), massage thumbnail, business cover |
+| `trades/makeup-brush` | Makeup brush silhouette (B&W) | Makeup thumbnail |
+| `trades/wigs-shop` | Wig shop wall | Wigs/weave thumbnail |
+| `trades/hair-shop` | Hair and extensions shop | About page |
+| `trades/hair-comb` | Combing out natural hair (B&W) | Hair styling thumbnail |

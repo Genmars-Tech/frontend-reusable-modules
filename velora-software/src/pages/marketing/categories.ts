@@ -1,4 +1,5 @@
 import type { CategorySlug } from "../../lib/categoryLinks";
+import { trade } from "../../lib/photos";
 
 /**
  * Words and pictures for each category landing page (/salon, /spa, /tattoo ...).
@@ -19,6 +20,8 @@ export type CategoryPage = {
     accent: string;
     intro: string;
     photo: string;
+    /** Which part of the photo to keep when it is cropped (CSS object-position). */
+    photoPosition?: string;
     /** Works alone more often than with a team. */
     solo: boolean;
     points: { title: string; text: string }[];
@@ -46,7 +49,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Your salon, fully booked.",
         accent: "Without the back-and-forth.",
         intro: "Clients book a wash, a silk press or a full colour from your own link, at times your stylists are really free. You get your evenings back.",
-        photo: "/images/categories/salon.webp",
+        photo: trade("salon-shop"),
         solo: false,
         points: [
             {
@@ -79,7 +82,8 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Keep every chair busy.",
         accent: "A fair queue, no guesswork.",
         intro: "Regulars book their cut ahead and walk-ins fill the gaps. Every barber sees their day at a glance, and nobody waits an hour for a fade.",
-        photo: "/images/marketing/solutions-barbershops.webp",
+        photo: trade("barber-kinyozi"),
+        photoPosition: "80% 55%",
         solo: false,
         points: [
             {
@@ -112,7 +116,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Calm from the first click.",
         accent: "Treatments booked with room to breathe.",
         intro: "Guests choose a massage, a facial or a full ritual and a therapist who is free. Longer treatments get the time they need, so the day never feels rushed.",
-        photo: "/images/marketing/solutions-spas.webp",
+        photo: trade("massage"),
         solo: false,
         points: [
             {
@@ -208,7 +212,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Your glam, booked ahead.",
         accent: "From soft glam to the big day.",
         intro: "Clients book a trial, an event look or a bridal session from your own link. You see your week at a glance and never double-book a Saturday.",
-        photo: "/images/categories/makeup.webp",
+        photo: trade("salon-team"),
         solo: true,
         points: [
             shared.link,
@@ -268,7 +272,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Long styles, booked right.",
         accent: "Every hour of it on the calendar.",
         intro: "Knotless, cornrows or locs: clients book the style and the time it really takes, so a six-hour set never collides with the next client.",
-        photo: "/images/categories/braids.webp",
+        photo: trade("braids-cornrows"),
         solo: true,
         points: [
             shared.link,
@@ -298,7 +302,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Your chair, your schedule.",
         accent: "Sessions booked, not chased.",
         intro: "Clients book a consultation, a small piece or a long session straight from your link. You stay on the needle, not on your phone.",
-        photo: "/images/categories/tattoo.webp",
+        photo: trade("tattoo-studio"),
         solo: true,
         points: [
             shared.link,
@@ -328,7 +332,7 @@ export const CATEGORY_PAGES: Record<CategorySlug, CategoryPage> = {
         heading: "Work for yourself.",
         accent: "Look fully booked.",
         intro: "Whatever your craft, Velora gives you a booking page of your own, a calendar that respects your hours and a clear view of your week.",
-        photo: "/images/marketing/about-studio.webp",
+        photo: trade("locs-retwist"),
         solo: true,
         points: [
             shared.link,

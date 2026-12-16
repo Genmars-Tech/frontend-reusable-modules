@@ -458,6 +458,7 @@ function BookingPage() {
         slug: business.slug,
         logo,
         category: business.business_category,
+        type: business.business_type,
         whatsappNumber: business.whatsapp_number,
         email: business.business_email,
     };
