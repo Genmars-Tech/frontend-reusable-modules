@@ -80,3 +80,10 @@ quality 78, metadata stripped) and `<name>-sm.webp` (480×480 square crop).
 | `trades/wigs-shop` | Wig shop wall | Wigs/weave thumbnail |
 | `trades/hair-shop` | Hair and extensions shop | About page |
 | `trades/hair-comb` | Combing out natural hair (B&W) | Hair styling thumbnail |
+
+## Social posts and reels (`public/brand-kit/social-2/`)
+
+Pexels License, December 2026. Photo numbers on pexels.com: 37489459 (Krismasi njema), 5711715 (no app),
+7433325 (carousel slide 1), 28383173, 37489451 and 4677845 (your work), and for the "For the hands" reel also
+12275480, 7447126, 7697667 and 19641828. The people pictured are not Velora customers. The owner-supplied
+`trades/` photos are not used here because their licence for social posts has not been confirmed.
