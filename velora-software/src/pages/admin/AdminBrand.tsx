@@ -353,7 +353,7 @@ export default function AdminBrand() {
             </div>
 
             <div id="brk-reels">
-                <Section title="New reels" text="Four short videos for Instagram Reels, TikTok, Facebook Reels, YouTube Shorts and WhatsApp Status. They make sense with the sound off.">
+                <Section title="New reels" text="Four short videos for Instagram Reels, TikTok, Facebook Reels, YouTube Shorts and WhatsApp Status. With voiceover and music, and clear with the sound off.">
                     <Reels />
                 </Section>
             </div>

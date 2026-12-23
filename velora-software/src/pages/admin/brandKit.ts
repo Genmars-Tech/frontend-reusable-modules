@@ -226,7 +226,7 @@ const reel = (slug: string, label: string, size: string, use: string): Reel => (
 export const REELS: Reel[] = [
     reel("saturday", "Uko free Saturday?", "18 s · 1.2 MB", "47 unread messages, one link. A strong first reel."),
     reel("deposit", "She’s still not here", "21 s · 1.0 MB", "No-shows and the M-Pesa commitment fee, start to finish."),
-    reel("hands", "For the hands", "17 s · 3.9 MB", "Photos of the trades, cut to the beat. Good for tags and shares."),
+    reel("hands", "For the hands", "18.5 s · 4.2 MB", "Photos of the trades, cut to the beat. Good for tags and shares."),
     reel("newyear", "New year, new diary", "20 s · 1.6 MB", "Paper diary to Velora in three steps. Post from 28 December to mid January."),
 ];
 
