@@ -7,14 +7,18 @@ import {
     COLOURS,
     FONTS,
     LOGOS,
+    NEW_CAPTIONS_URL,
+    NEW_POSTS,
     PLATFORMS,
     POST_CATEGORIES,
+    REELS,
     VIDEOS,
     VOICE,
     parseCaptions,
     postFiles,
     type Asset,
     type Caption,
+    type PostImage,
 } from "./brandKit";
 import "../../styles/admin-brand.css";
 
@@ -24,8 +28,10 @@ const JUMP = [
     ["logos", "Logos & icons"],
     ["colours", "Colours & fonts"],
     ["profiles", "Social profiles"],
-    ["posts", "Post kit"],
-    ["videos", "Videos"],
+    ["new-posts", "New posts"],
+    ["reels", "New reels"],
+    ["posts", "Category posts"],
+    ["videos", "Explainer"],
     ["voice", "Voice"],
 ] as const;
 
@@ -91,85 +97,156 @@ function AssetCard({ a, onPreview }: { a: Asset; onPreview: (p: Preview) => void
     );
 }
 
-function PostKit({ onPreview }: { onPreview: (p: Preview) => void }) {
-    const [cat, setCat] = useState<string>("launch");
+/** Load and split a captions file. `captions` stays null while loading. */
+function useCaptions(url: string) {
     const [captions, setCaptions] = useState<Record<string, Caption[]> | null>(null);
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {
         let active = true;
-        fetch(CAPTIONS_URL)
+        fetch(url)
             .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
             .then((md) => active && setCaptions(parseCaptions(md)))
             .catch(() => active && setFailed(true));
         return () => {
             active = false;
         };
-    }, []);
+    }, [url]);
 
+    return { captions, failed };
+}
+
+function CaptionList({ slug, label, url, download }: { slug: string; label: string; url: string; download: string }) {
+    const { captions, failed } = useCaptions(url);
+    const caps = captions?.[slug] || [];
+    return (
+        <div className="brk-captions">
+            <h3>Captions for {label}</h3>
+            {failed ? (
+                <p className="adm-muted">The captions file could not be loaded. Refresh to try again.</p>
+            ) : captions === null ? (
+                <Spinner />
+            ) : caps.length === 0 ? (
+                <p className="adm-muted">No captions written for this one yet.</p>
+            ) : (
+                caps.map((c) => (
+                    <div key={c.platform} className="brk-caption">
+                        <div className="brk-card-head">
+                            <strong>{c.platform}</strong>
+                            <CopyButton value={c.text} label={`Copy ${c.platform} caption`} small={false} />
+                        </div>
+                        <pre>{c.text}</pre>
+                    </div>
+                ))
+            )}
+            <a className="adm-side-link" href={url} download={download}>
+                <Download size={14} aria-hidden="true" /> All captions ({download})
+            </a>
+        </div>
+    );
+}
+
+function Picker({ items, value, onChange, label }: { items: readonly (readonly [string, string])[]; value: string; onChange: (v: string) => void; label: string }) {
+    return (
+        <div className="v-chips brk-cats" role="tablist" aria-label={label}>
+            {items.map(([k, l]) => (
+                <button key={k} type="button" role="tab" aria-selected={value === k} className={`v-chip ${value === k ? "active" : ""}`} onClick={() => onChange(k)}>
+                    {l}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function PostImages({ title, images, onPreview }: { title: string; images: PostImage[]; onPreview: (p: Preview) => void }) {
+    return (
+        <div className={`brk-post-images ${images.length > 2 ? "brk-post-slides" : ""}`}>
+            {images.map((f) => (
+                <figure key={f.file} className="brk-post">
+                    <button
+                        type="button"
+                        className="brk-thumb"
+                        onClick={() => onPreview({ src: f.file, title: `${title}, ${f.label.toLowerCase()}`, size: f.size, download: f.download })}
+                        aria-label={`Preview ${title}, ${f.label.toLowerCase()}`}
+                    >
+                        <img src={f.thumb} alt="" loading="lazy" />
+                        <span className="brk-zoom" aria-hidden="true"><Maximize2 size={14} /></span>
+                    </button>
+                    <figcaption>
+                        <div className="brk-card-head">
+                            <strong>{f.label}</strong>
+                            <span className="brk-size">{f.size}</span>
+                        </div>
+                        <DownloadLink file={f.file} name={f.download} />
+                    </figcaption>
+                </figure>
+            ))}
+        </div>
+    );
+}
+
+function NewPosts({ onPreview }: { onPreview: (p: Preview) => void }) {
+    const [slug, setSlug] = useState(NEW_POSTS[0].slug);
+    const post = NEW_POSTS.find((p) => p.slug === slug) || NEW_POSTS[0];
+    return (
+        <>
+            <Picker items={NEW_POSTS.map((p) => [p.slug, p.label] as const)} value={slug} onChange={setSlug} label="New post" />
+            <div className="brk-posts">
+                <div>
+                    <p className="brk-when">{post.when}</p>
+                    <PostImages title={post.label} images={post.images} onPreview={onPreview} />
+                </div>
+                <CaptionList slug={slug} label={post.label} url={NEW_CAPTIONS_URL} download="velora-new-captions.md" />
+            </div>
+        </>
+    );
+}
+
+function Reels() {
+    const [slug, setSlug] = useState(REELS[0].slug);
+    const reel = REELS.find((r) => r.slug === slug) || REELS[0];
+    return (
+        <>
+            <Picker items={REELS.map((r) => [r.slug, r.label] as const)} value={slug} onChange={setSlug} label="New reel" />
+            <div className="brk-posts brk-reel">
+                <figure className="brk-video brk-video-tall">
+                    <video key={reel.file} src={reel.file} poster={reel.poster} controls preload="none" playsInline />
+                    <figcaption>
+                        <div className="brk-card-head">
+                            <strong>{reel.label}</strong>
+                            <span className="brk-size">{reel.size}</span>
+                        </div>
+                        <p>{reel.use}</p>
+                        <div className="brk-actions">
+                            <DownloadLink file={reel.file} name={reel.download} />
+                            <DownloadLink file={reel.poster} name={reel.download.replace(".mp4", "-cover.jpg")}>
+                                Cover
+                            </DownloadLink>
+                        </div>
+                    </figcaption>
+                </figure>
+                <CaptionList slug={slug} label={reel.label} url={NEW_CAPTIONS_URL} download="velora-new-captions.md" />
+            </div>
+        </>
+    );
+}
+
+function PostKit({ onPreview }: { onPreview: (p: Preview) => void }) {
+    const [cat, setCat] = useState<string>("launch");
     const files = postFiles(cat);
     const label = POST_CATEGORIES.find(([k]) => k === cat)?.[1] || cat;
-    const caps = captions?.[cat] || [];
+    const images = (["square", "story"] as const).map((kind) => ({
+        ...files[kind],
+        label: kind === "square" ? "Feed post" : "Story / Status",
+        download: `velora-${cat}-${kind}.jpg`,
+    }));
 
     return (
         <>
-            <div className="v-chips brk-cats" role="tablist" aria-label="Post category">
-                {POST_CATEGORIES.map(([k, l]) => (
-                    <button key={k} type="button" role="tab" aria-selected={cat === k} className={`v-chip ${cat === k ? "active" : ""}`} onClick={() => setCat(k)}>
-                        {l}
-                    </button>
-                ))}
-            </div>
+            <Picker items={POST_CATEGORIES} value={cat} onChange={setCat} label="Post category" />
             <div className="brk-posts">
-                <div className="brk-post-images">
-                    {(["square", "story"] as const).map((kind) => {
-                        const f = files[kind];
-                        const name = `velora-${cat}-${kind}.jpg`;
-                        return (
-                            <figure key={kind} className={`brk-post brk-post-${kind}`}>
-                                <button
-                                    type="button"
-                                    className="brk-thumb"
-                                    onClick={() => onPreview({ src: f.file, title: `${label}, ${kind === "square" ? "feed post" : "story"}`, size: f.size, download: name })}
-                                    aria-label={`Preview ${label} ${kind}`}
-                                >
-                                    <img src={f.thumb} alt="" loading="lazy" />
-                                    <span className="brk-zoom" aria-hidden="true"><Maximize2 size={14} /></span>
-                                </button>
-                                <figcaption>
-                                    <div className="brk-card-head">
-                                        <strong>{kind === "square" ? "Feed post" : "Story / Status"}</strong>
-                                        <span className="brk-size">{f.size}</span>
-                                    </div>
-                                    <DownloadLink file={f.file} name={name} />
-                                </figcaption>
-                            </figure>
-                        );
-                    })}
-                </div>
-                <div className="brk-captions">
-                    <h3>Captions for {label}</h3>
-                    {failed ? (
-                        <p className="adm-muted">The captions file could not be loaded. Refresh to try again.</p>
-                    ) : captions === null ? (
-                        <Spinner />
-                    ) : caps.length === 0 ? (
-                        <p className="adm-muted">No captions written for this category yet.</p>
-                    ) : (
-                        caps.map((c) => (
-                            <div key={c.platform} className="brk-caption">
-                                <div className="brk-card-head">
-                                    <strong>{c.platform}</strong>
-                                    <CopyButton value={c.text} label={`Copy ${c.platform} caption`} small={false} />
-                                </div>
-                                <pre>{c.text}</pre>
-                            </div>
-                        ))
-                    )}
-                    <a className="adm-side-link" href={CAPTIONS_URL} download="velora-captions.md">
-                        <Download size={14} aria-hidden="true" /> All captions (captions.md)
-                    </a>
-                </div>
+                <PostImages title={label} images={images} onPreview={onPreview} />
+                <CaptionList slug={cat} label={label} url={CAPTIONS_URL} download="velora-captions.md" />
             </div>
         </>
     );
@@ -269,8 +346,20 @@ export default function AdminBrand() {
                 </Section>
             </div>
 
+            <div id="brk-new-posts">
+                <Section title="New posts: Krismasi and New Year" text="Eight posts and a carousel, with captions ready to paste. Photos are stock: never present them as real Velora customers.">
+                    <NewPosts onPreview={setPreview} />
+                </Section>
+            </div>
+
+            <div id="brk-reels">
+                <Section title="New reels" text="Four short videos for Instagram Reels, TikTok, Facebook Reels, YouTube Shorts and WhatsApp Status. They make sense with the sound off.">
+                    <Reels />
+                </Section>
+            </div>
+
             <div id="brk-posts">
-                <Section title="Social post kit" text="A feed post and a story for each category, with captions ready to paste. Photos are stock: never present them as real Velora customers.">
+                <Section title="Category posts" text="A feed post and a story for each category, with captions ready to paste. Photos are stock: never present them as real Velora customers.">
                     <PostKit onPreview={setPreview} />
                 </Section>
             </div>

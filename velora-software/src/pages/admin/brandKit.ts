@@ -4,7 +4,7 @@
  * The files live in public/brand-kit/ (plus the app icons in public/ and the compressed explainer videos in
  * public/videos/). They are static because everything here is public anyway once it is posted, and robots.txt
  * keeps /brand-kit/ out of search. Originals and the scripts that remake them are in the project files
- * (velora-social-profiles/, velora-social/, velora-whatsapp/, velora-video/).
+ * (velora-social-profiles/, velora-social/, velora-social-2/, velora-whatsapp/, velora-video/).
  */
 
 export type Asset = {
@@ -151,12 +151,53 @@ export const CAPTIONS_URL = `${K}/posts/captions.md`;
 
 export type Caption = { platform: string; text: string };
 
-/** Split captions.md into { slug: [{ platform, text }] }. The launch block has no slug in its heading. */
+/**
+ * December 2026 / January 2027 set: a 4:5 feed post and a story each, plus a carousel.
+ * Captions come from /brand-kit/social-2/captions.md, one "## Name [slug]" per post or reel.
+ */
+const S2 = `${K}/social-2`;
+export const NEW_CAPTIONS_URL = `${S2}/captions.md`;
+
+export type PostImage = { label: string; file: string; thumb: string; size: string; download: string };
+export type NewPost = { slug: string; label: string; when: string; images: PostImage[] };
+
+const image = (slug: string, kind: string, label: string, size: string): PostImage => ({
+    label,
+    file: `${S2}/velora-${slug}-${kind}.jpg`,
+    thumb: `${S2}/thumb-${slug}-${kind}.jpg`,
+    size,
+    download: `velora-${slug}-${kind}.jpg`,
+});
+const post = (slug: string, label: string, when: string): NewPost => ({
+    slug,
+    label,
+    when,
+    images: [image(slug, "feed", "Feed post", "1080 × 1350"), image(slug, "story", "Story / Status", "1080 × 1920")],
+});
+
+export const NEW_POSTS: NewPost[] = [
+    post("krismasi", "Krismasi njema", "Post on 24 or 25 December."),
+    post("newyear", "New year, new diary", "Post between 28 December and mid January."),
+    post("saturday", "Uko free Saturday?", "Best on a Wednesday or Thursday, before the weekend rush."),
+    post("deposit", "Commitment fee first", "Any time. Pairs with the “She’s still not here” reel."),
+    post("slept", "You slept", "Any time. Early morning suits it. The picture shows Saturday 9 January."),
+    post("work", "Your work books", "Any time."),
+    post("price", "14 bob a day", "Any time. Check it still matches the Basic price (KES 400 a month)."),
+    post("noapp", "No app, no account", "Any time."),
+    {
+        slug: "carousel",
+        label: "Carousel: DM to booking",
+        when: "Post all five together, in order. On TikTok, use photo mode.",
+        images: [1, 2, 3, 4, 5].map((n) => image("carousel", String(n), `Slide ${n}`, "1080 × 1350")),
+    },
+];
+
+/** Split a captions file into { slug: [{ platform, text }] }. The launch block has no slug in its heading. */
 export function parseCaptions(md: string): Record<string, Caption[]> {
     const out: Record<string, Caption[]> = {};
     for (const block of md.split(/^## /m).slice(1)) {
         const [heading, ...rest] = block.split("\n");
-        const slug = heading.match(/getvelora\.co\.ke\/([a-z-]+)/)?.[1] || (/launch/i.test(heading) ? "launch" : heading.trim().toLowerCase());
+        const slug = heading.match(/\[([a-z-]+)\]\s*$/)?.[1] || heading.match(/getvelora\.co\.ke\/([a-z-]+)/)?.[1] || (/launch/i.test(heading) ? "launch" : heading.trim().toLowerCase());
         const body = rest.join("\n");
         const parts = body.split(/^\*\*(.+?)\*\*\s*$/m);
         const caps: Caption[] = [];
@@ -168,6 +209,26 @@ export function parseCaptions(md: string): Record<string, Caption[]> {
     }
     return out;
 }
+
+export type Reel = { slug: string; label: string; file: string; poster: string; size: string; use: string; download: string };
+
+const reel = (slug: string, label: string, size: string, use: string): Reel => ({
+    slug: `reel-${slug}`,
+    label,
+    file: `${S2}/velora-reel-${slug}.mp4`,
+    poster: `${S2}/velora-reel-${slug}.jpg`,
+    size: `1080 × 1920 · ${size}`,
+    use,
+    download: `velora-reel-${slug}.mp4`,
+});
+
+/** Short vertical videos, with captions in the same file as NEW_POSTS. */
+export const REELS: Reel[] = [
+    reel("saturday", "Uko free Saturday?", "18 s · 1.2 MB", "47 unread messages, one link. A strong first reel."),
+    reel("deposit", "She’s still not here", "21 s · 1.0 MB", "No-shows and the M-Pesa commitment fee, start to finish."),
+    reel("hands", "For the hands", "17 s · 3.9 MB", "Photos of the trades, cut to the beat. Good for tags and shares."),
+    reel("newyear", "New year, new diary", "20 s · 1.6 MB", "Paper diary to Velora in three steps. Post from 28 December to mid January."),
+];
 
 export const VIDEOS = [
     {
